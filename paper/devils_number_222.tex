@@ -61,7 +61,9 @@ cannot see the cube, is guaranteed to hit the solved state? Such a sequence is a
 \emph{Devil's algorithm}. Any Hamiltonian path of the Cayley graph is one.
 Norskog found Hamiltonian cycles for both the $2\times2\times2$ and the
 $3\times3\times3$ cube~\cite{norskog,mersenne}. The question here is about the
-\emph{shortest} one.
+\emph{shortest} one. The idea is older than the sources we found: Anttila notes
+that the Devil's algorithm had already been named about twenty years before his
+2013 page, but we could not locate that original source.
 
 For the Pocket Cube there are $N = 7!\cdot 3^6 = 3{,}674{,}160$ positions with
 one corner held fixed. Anttila~\cite{anttila} proved that its Devil's number lies
@@ -116,7 +118,11 @@ The position is inspected after every single move, including before the first.
 The \emph{Devil's number} is the minimum length of a Devil's algorithm.
 \end{definition}
 
-With one corner fixed, $|G| = N$ and $\mathcal S=\{e\}$. In the free-orientation
+Inspecting after every move is the reading Anttila uses: he counts a Hamiltonian
+path as a Devil's algorithm~\cite{anttila}. With one corner fixed,
+$|G| = N$ and $\mathcal S=\{e\}$. Anttila fixes the corner $UFL$; we fix $DBL$
+and turn $U$, $R$, $F$. The two groups differ by a symmetry of the cube, so the
+Devil's numbers agree. In the free-orientation
 model, $G$ is the group of all $8!\cdot3^7 = 88{,}179{,}840$ arrangements of the
 eight corners with total twist zero. It contains the rotation group $\Rot$
 (order $24$, generated for example by $RL'$, $UD'$, $FB'$), and
@@ -211,8 +217,11 @@ Devil's algorithm $w = R\,U\,R\,U\,R\,B\,R$ has length $7$ and value $g$ of
 order $4$. So $C=\langle g\rangle$ has $6$ cosets, and $7\ge 6$ prefixes are
 enough. Figure~\ref{fig:toy} shows Lemmas~\ref{lem:prefix} and~\ref{lem:coset} on
 this example. One pass of $w$ meets all six cosets (coset $C_1$ twice), and the
-$28$ prefixes of $w^4$ reach all $24$ states, with exactly $4$ repeats. Brute
-force over all shorter words confirms that $7$ is optimal, as Anttila found.
+$28$ prefixes of $w^4$ reach all $24$ states, with exactly $4$ repeats. Here
+the counting bound $24/4=6$ is \emph{not} attained: brute force finds no Devil's
+algorithm of length at most $6$, and $126$ of length $7$, confirming Anttila's
+value. So the lower bound of Lemma~\ref{lem:prefix} is not always tight, and the
+matching constructions below are needed.
 
 \begin{figure}[t]
 \centering
@@ -503,21 +512,25 @@ for a standard twisty puzzle beyond toy subgroups. Some natural next steps:
 \item \textbf{Other small puzzles.} The Pyraminx, Skewb and Square-1. The same
   pipeline should apply.
 \item \textbf{The $3\times3\times3$ cube.} Anttila conjectured
-  $|G|/1260+1$. Lemma~\ref{lem:prefix} plus a parity analysis of the
-  order-$1260$ elements gives a rigorous lower bound. The quotient graph has
+  $|G|/1260+1$ in the quarter-turn metric. Lemma~\ref{lem:prefix} gives
+  $|G|/1260$. Unlike the Pocket Cube, parity adds nothing here: a cycle-type
+  count as in Table~\ref{tab:types} shows that every element of order $1260$
+  is even. The quotient graph has
   about $3.4\cdot10^{16}$ vertices, so a matching construction would need
   structure, for example nested coset lifts, rather than search.
 \item \textbf{A structural question.} For which groups and generating sets is
   the Devil's number exactly $\lceil |G|/\max\ord\rceil$, up to parity?
   Equivalently: when does some maximum-order cyclic subgroup admit a
   Hamiltonian cycle in its coset graph with a generating voltage? This is a
-  Lov\'asz-type question for Schreier graphs.
+  Lov\'asz-type question for Schreier graphs. The restricted pocket cube shows
+  that the answer is not always yes ($7>24/4$).
 \item \textbf{Formal verification.} The certificate check is a finite
   computation, and the lemmas are short. Both suit a proof assistant.
 \end{itemize}
 
 \paragraph{Acknowledgements.} The problem, the $102{,}061$ conjecture and the
-toy value $7$ are due to Michael Anttila. The observation that orientation-free
+toy value $7$ are due to Michael Anttila; the restricted half-turn puzzle was
+suggested to him by Melinda Green. The observation that orientation-free
 play allows order $45$ and the bound $81{,}648$ is due to Paul Kwiatkowski,
 recorded by Anttila, and independently to Bruce Norskog. The order-$45$ sequence
 $U\,R'\,D\,D$ is due to David Singmaster. Norskog's Hamiltonian paths and

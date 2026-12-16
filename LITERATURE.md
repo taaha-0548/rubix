@@ -13,6 +13,14 @@ Search date: 2026-12-16. Searches used Firecrawl: web search, the arXiv/paper in
 | cubing.co blog "The Devils Number"; ruwix.com | Popular accounts. Both say the 2x2x2 Devil's number is unknown and research has "stalled". |
 | arXiv / paper-index search; web search for "102061" and "devil's number" 2x2x2 (2024–26) | **No peer-reviewed paper found.** Only Anttila's page and copies of it mention 102061. |
 
+### Notes from re-reading Anttila's page (Dec 2026)
+- **Older origin.** Anttila says the Devil's algorithm had been named about 20 years before his page (so early 1990s). We did not find that source; Cube-Lovers is the likely place.
+- **Unreachable references.** His four Yahoo Groups links (speedsolvingrubikscube messages 13440, 13969, 13973, 13976) died when Yahoo Groups closed in 2020.
+- **His fixed corner.** He fixes UFL ("FUL") and we fix DBL. The groups are equivalent under a cube symmetry, so nothing changes.
+- **Reading of the definition.** He counts a Hamiltonian path as a Devil's algorithm (his Theorem 4), so the state is checked after every move. Ours is the same reading.
+- **Restricted cube, recomputed.** Distance distribution 1, 3, 6, 9, 5; max order 4; Devil's number 7 (126 words of length 7, none shorter). The counting bound 6 is not attained.
+- **Coverage table.** He lists only odd lengths, and maximum coverage 36L for L ≥ 5. Both fit the parity theorem: only odd words have order 36.
+
 ## Related theory (methods)
 - **Factor Group Lemma** (Witte and Gallian; e.g. Kutnar et al. 2012, "Hamiltonian cycles in Cayley graphs whose order has few prime factors", Cor. 2.8; Abedi et al. 2025, "Cayley graphs of order 8pq are Hamiltonian"). It lifts a Hamiltonian cycle in Cay(G/N) whose voltage generates a cyclic **normal** subgroup N. Our Lemma 2 is the same idea for a cyclic, **non-normal** C in the Schreier coset graph, with covering walks in place of cycles. The free-orientation case uses a double-coset version, ⟨g⟩\G/Rot.
 - D. Xiao and Z. Zhong, arXiv 2612.19857 (Dec 2026): voltage lifting for Lovász's conjecture on non-solvable groups, formalised in Lean 4.
