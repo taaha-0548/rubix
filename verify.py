@@ -114,6 +114,29 @@ def group_size(mv):
     return len(seen)
 
 
+def prefix_states(perms):
+    """Colour states of all prefixes of w^m from solved, where m = ord(val(w))."""
+    states = []
+    s = SOLVED.copy()
+    m = 0
+    while True:
+        for p in perms:
+            states.append(s)
+            s = s[p]
+        m += 1
+        if np.array_equal(s, SOLVED):
+            return m, np.array(states)
+        assert m <= 1000
+
+
+def value_perm(perms):
+    """Sticker permutation P of a word: the state after the word is SOLVED[P]."""
+    P = np.arange(24)
+    for p in perms:
+        P = P[p]
+    return P
+
+
 def main(path):
     t0 = time.time()
     mv = build_moves()
@@ -133,18 +156,7 @@ def main(path):
     assert G == 3674160
 
     # walk prefixes of w^m
-    states = []
-    s = SOLVED.copy()
-    m = 0
-    while True:
-        for p in perms:
-            states.append(s)
-            s = s[p]
-        m += 1
-        if np.array_equal(s, SOLVED):
-            break
-        assert m <= 1000
-    states = np.array(states)
+    m, states = prefix_states(perms)
     distinct = unique_count(states)
     print(f"order of w: {m}; prefixes walked: {len(states)}; distinct: {distinct} "
           f"({time.time()-t0:.0f}s)")

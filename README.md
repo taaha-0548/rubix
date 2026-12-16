@@ -17,6 +17,30 @@ Each value matches a proven lower bound, and every word is checked by an indepen
 
 **Credit.** Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The order-45 move U R' D D is due to David Singmaster. Norskog's Hamiltonian paths gave the previous upper bound.
 
+## Reproduce
+
+Tested with Python 3.13.18, NumPy 2.5.3 and Numba 0.68.1 (`pip install -r requirements.txt`). From the repository root:
+
+```
+python3 verify.py results/w.txt                 # fixed corner, QTM (about 7 min, incl. 200 scrambles)
+python3 verify.py results/w_htm.txt             # fixed corner, HTM
+python3 verify_free.py results/w_free.txt       # free orientation, QTM
+python3 verify_free.py results/w_free_htm.txt   # free orientation, HTM
+python3 certificate.py                          # writes results/certificate.json (about 2 min)
+python3 cycle_types.py                          # order/parity counts by cycle type, cross-checked
+python3 cycle_types.py --latex                  # regenerates paper/partitions.tex (appendix table)
+python3 toy_test.py                             # toy puzzle: 7, and 126 words of length 7
+
+python3 search.py 1 qtm                         # regenerates results/w.txt
+python3 search.py 1 htm                         # regenerates results/w_htm.txt
+python3 freesearch.py 1 0 qtm                   # regenerates results/w_free.txt
+python3 freesearch.py 1 0 htm                   # regenerates results/w_free_htm.txt
+```
+
+With seed 1 the four searches regenerate the committed word files byte for byte (checked against the SHA-256 hashes in `results/certificate.json`). Each takes under a minute.
+
+`results/certificate.json` records, for each word, its SHA-256, length, order of its value, voltage exponent k (value = g^k), and coverage count. It is produced from the independent verifiers only.
+
 | File | Purpose |
 |---|---|
 | `cube2.py` | group engine (coordinates, move tables, element orders) |
@@ -27,6 +51,7 @@ Each value matches a proven lower bound, and every word is checked by an indepen
 | `schreier.py`, `search.py` | coset graph and Hamiltonian-path search |
 | `devil.py` | coverage checker |
 | `verify.py` | independent verifier |
+| `certificate.py` | machine-readable certificate from the verifiers (`results/certificate.json`) |
 | `cube2free.py`, `freesearch.py` | free-orientation engine and search |
 | `verify_free.py` | independent free-orientation verifier |
 | `paper/` | short note (LaTeX + PDF) |

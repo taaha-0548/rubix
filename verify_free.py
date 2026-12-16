@@ -22,7 +22,7 @@ import time
 
 import numpy as np
 
-from verify import STICKERS, SIDX, SOLVED, keys
+from verify import STICKERS, SIDX, SOLVED, keys, prefix_states
 
 N_STATES = 3674160
 FACES = {"U": (1, 1), "D": (1, -1), "R": (0, 1), "L": (0, -1), "F": (2, 1), "B": (2, -1)}
@@ -91,6 +91,21 @@ def monochrome(state):
     return bool((f == f[:, :1]).all())
 
 
+def distinct_up_to_rotation(states, rots):
+    """Number of distinct states after canonicalising each one: its key is the
+    smallest key among the 24 rotated copies state[r], r in Rot."""
+    best_hi = best_lo = None
+    for r in rots:
+        hi, lo = keys(states[:, r])
+        if best_hi is None:
+            best_hi, best_lo = hi, lo
+        else:
+            better = (hi < best_hi) | ((hi == best_hi) & (lo < best_lo))
+            best_hi = np.where(better, hi, best_hi)
+            best_lo = np.where(better, lo, best_lo)
+    return len(np.unique(np.stack([best_hi, best_lo], axis=1), axis=0))
+
+
 def main(path):
     t0 = time.time()
     mv = build_moves()
@@ -104,28 +119,8 @@ def main(path):
     L = len(word)
     print("word length", L)
 
-    states = []
-    s = SOLVED.copy()
-    m = 0
-    while True:
-        for p in perms:
-            states.append(s)
-            s = s[p]
-        m += 1
-        if np.array_equal(s, SOLVED):
-            break
-        assert m <= 1000
-    states = np.array(states)
-    best_hi = best_lo = None
-    for r in rots:
-        hi, lo = keys(states[:, r])
-        if best_hi is None:
-            best_hi, best_lo = hi, lo
-        else:
-            better = (hi < best_hi) | ((hi == best_hi) & (lo < best_lo))
-            best_hi = np.where(better, hi, best_hi)
-            best_lo = np.where(better, lo, best_lo)
-    distinct = len(np.unique(np.stack([best_hi, best_lo], axis=1), axis=0))
+    m, states = prefix_states(perms)
+    distinct = distinct_up_to_rotation(states, rots)
     print(f"order of w: {m}; prefixes walked: {len(states)}; distinct states up to rotation: "
           f"{distinct} ({time.time()-t0:.0f}s)")
     assert distinct == N_STATES, "NOT a Devil's algorithm"

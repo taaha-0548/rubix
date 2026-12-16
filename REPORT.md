@@ -53,6 +53,8 @@ Seeds 1, 2 and 3 all succeed in QTM in about 13 to 18 seconds, with voltages g^1
 
 Logs: `results/verify_qtm.log`, `results/verify_htm.log`.
 
+`certificate.py` calls only the verifiers' functions and writes `results/certificate.json`: for each of the four words, its SHA-256, length, order of its value, the exponent k with value = g^k (it finds k = 11, 31, 14, 34 independently, matching the searches), and the coverage count. Full commands, versions and hashes are in the README and in Section 6 of the paper.
+
 ## Reproduce
 ```
 pip install -r requirements.txt

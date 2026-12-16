@@ -175,6 +175,15 @@ meets every right coset $Cx$, that is, iff the walk that $w$ traces from $C$ in
 the Schreier coset graph $C\backslash\Cay(G,S)$ visits all $|G|/|C|$ cosets.
 \end{lemma}
 
+Here $C\backslash\Cay(G,S)$ is a labelled Schreier multigraph. Its vertices are
+the right cosets $Cx$, and each vertex $Cx$ has one edge labelled $s$, to
+$Cxs$, for every move $s\in S$. This is well defined because $Cx=Cx'$ implies
+$Cxs=Cx's$. Different labels can lead to the same coset, and an edge can be a
+loop, so we count degrees by labels: every vertex has degree $|S|$, with
+multiplicity. Since $S$ is closed under inverses, the edges pair up and the
+graph can be read as undirected. A word traces the walk
+$C=Cp_0, Cp_1, \dots, Cp_L$ in this graph.
+
 The lemma defines $C$ from $w$. The search goes the other way: we fix a cyclic
 subgroup $C=\langle g\rangle$ first, and then look for a closed walk from $C$ in
 $C\backslash\Cay(G,S)$ that visits every coset. Reading off the move labels
@@ -331,21 +340,52 @@ algorithm iff $P_0$ meets every double coset $HxRot$. In particular
 $L\cdot \ord(g)\ge |G|/|\Rot| = N$.
 \end{lemma}
 \begin{proof}
-Position $x$ is solved after prefix $p$ iff $xp\in\Rot$, that is, iff
-$x\in \Rot\, p^{-1}$. The prefixes of $w^{\ord(g)}$ are $HP_0$, so the condition
-is $\bigcup_{p\in HP_0} p\Rot = G$, which is the claim. Each double coset has at
-most $|H|\cdot 24$ elements.
+Let $m=\ord(g)$. Since $w^m$ has value $e$, the prefixes of $w^\infty$ are
+periodic with period $mL$, and the prefixes of $w^m$ are the elements $g^jp$
+with $0\le j<m$ and $p\in P_0$, that is, the set $HP_0$. Starting from $x$, the
+position after prefix $q$ is $xq$, and it is solved iff
+\[
+  xq\in\Rot \iff x\in\Rot\,q^{-1}.
+\]
+So $w$ is a Devil's algorithm iff
+$G=\bigcup_{q\in HP_0}\Rot\,q^{-1}$. Inversion is a bijection of $G$ and maps
+$\Rot\,q^{-1}$ to $q\,\Rot^{-1}=q\Rot$, so this is equivalent to
+\[
+  G=\bigcup_{q\in HP_0} q\Rot = \bigcup_{p\in P_0} Hp\Rot ,
+\]
+where the last step uses $q=hp$ with $h\in H$. The double cosets $Hx\Rot$
+partition $G$, and $Hp\Rot$ is the double coset that contains $p$. So the
+union is all of $G$ iff every double coset $Hx\Rot$ equals $Hp\Rot$ for some
+$p\in P_0$, that is, iff $P_0$ meets every double coset. Each double coset has
+at most $|H|\cdot|\Rot|$ elements, so there are at least $|G|/(24\,m)=N/m$ of
+them, and $L\ge|P_0|\ge N/m$.
 \end{proof}
 
-Since every rotation conjugates face turns to face turns, the neighbours
-$\{HxsRot : s\in S\}$ of a double coset do not depend on the representative $x$.
-So $H\backslash G/\Rot$ carries a well-defined quotient graph. Two different
+Note the sides: the solved condition puts $\Rot$ on the left of $q^{-1}$, and
+inversion moves it to the right of $q$, while $H$ acts on the left because the
+prefixes of $w^m$ are $g^jp$. With one corner fixed, $\Rot$ is replaced by
+$\{e\}$ and this argument reduces to Lemmas~\ref{lem:prefix}
+and~\ref{lem:coset}.
+
+The quotient $H\backslash G/\Rot$ is again a multigraph. Its vertices are
+the double cosets, and from a representative $x$ there is one edge to
+$Hxs\Rot$ for each move $s\in S$. Changing the representative to $hxr$ (with
+$h\in H$, $r\in\Rot$) replaces $Hxs\Rot$ by $Hx(rsr^{-1})\Rot$; since
+conjugation by a rotation permutes the face turns, the multiset of
+neighbours does not depend on $x$, but which label leads where does. So the
+labels belong to a chosen representative, that is, to the frame the cube is
+currently in, and every vertex has degree $|S|$ counted with multiplicity
+($12$ in the quarter-turn metric, $18$ in the half-turn metric). Two different
 labels can lead to the same double coset while leaving the cube in different
 orientations. For example $D = U\,y'$, where $y'$ is a whole-cube rotation, so
 $xD\,\Rot = xU\,\Rot$ for every $x$ (Figure~\ref{fig:frames}). Write $s\sim t$
 when $xs\Rot = xt\Rot$ for every $x$, so that $s$ and $t$ label the same edge
 of the quotient graph; then $D\sim U$, and likewise $L\sim R$ and $B\sim F$.
-This freedom matters for the voltage (Section~\ref{sec:upper}).
+So the $|S|$ labels at each vertex come in equal pairs, and each vertex has at
+most $6$ distinct neighbours ($9$ in the half-turn metric). A lift of a walk
+must choose one label of each pair at every step. Different choices give
+different words with different values, and this freedom matters for the
+voltage (Section~\ref{sec:upper}).
 
 \section{Lower bounds}
 
@@ -372,9 +412,10 @@ otherwise.
 (1) With seven movable corners, a factor $4$ in the order needs a $4$-cycle, and
 a factor $9$ needs a twisted $3$-cycle (a twisted $6$-cycle would leave no room
 for the $4$-cycle). So an element of order $36$ has cycle type $4+3$, which is
-an odd permutation. Running through the partitions of $7$ shows that $36$ is the
-maximum. The next-largest order is $30$, from type $5+2$ with both cycles
-twisted.
+an odd permutation. Running through the $15$ partitions of $7$
+(Table~\ref{tab:partitions}(a) in Appendix~\ref{app:partitions}) shows that
+$36$ is the maximum. The next-largest order is $30$, from type $5+2$ with both
+cycles twisted.
 
 (2) By Lemma~\ref{lem:prefix}, $L\ge \lceil N/\ord(g)\rceil$. If $\ord(g)\le 30$
 then $L\ge 122{,}472$. If $\ord(g)=36$ then $L\ge 102{,}060$. In the
@@ -385,7 +426,7 @@ $L\ge102{,}061$.
 
 (3) With eight corners, the order $45$ comes from a twisted $5$-cycle and a
 twisted $3$-cycle (type $5+3$, even). To see that nothing beats it, run
-through the $22$ partitions of $8$, using that a lone twisted cycle is
+through the $22$ partitions of $8$ (Table~\ref{tab:partitions}(b)), using that a lone twisted cycle is
 impossible (the total twist is $0$), so in particular an $8$-cycle has order
 $8$. Only four types have order above $18$: $5+3$ ($45$), $4+3+1$ ($36$),
 $5+2+1$ ($30$) and $7+1$ ($21$), all listed in Table~\ref{tab:types}; every
@@ -463,9 +504,10 @@ In this section the subgroup is chosen first and the word second, as described
 after Lemma~\ref{lem:coset}.
 
 \paragraph{Fixed corner.} Take $g = U\,U\,R'\,U\,F'$, which has order $36$, and
-fix $C=\langle g\rangle$. The coset graph $C\backslash\Cay(G,S)$ has
-$N/36 = 102{,}060$ vertices and is $6$-regular ($9$-regular in the half-turn
-metric). We look for a Hamiltonian path from the base coset $C$ using
+fix $C=\langle g\rangle$. The coset multigraph $C\backslash\Cay(G,S)$ has
+$N/36 = 102{,}060$ vertices, each with $6$ labelled edges ($9$ in the
+half-turn metric), counted with multiplicity; in the quarter-turn graph $216$
+of the $6\cdot102{,}060$ labelled edges are loops. We look for a Hamiltonian path from the base coset $C$ using
 Pósa-style rotation--extension~\cite{posa} with a Warnsdorff tie-break. We then
 rotate the far endpoint until it can return to $C$:
 \begin{itemize}
@@ -484,10 +526,12 @@ succeeded in the quarter-turn metric (logs in \texttt{results/seeds/}).
 \paragraph{Free orientation.} Take $g = U\,R'\,D\,D$ of order $45$ and
 $H=\langle g\rangle$. A direct computation shows that $H$ meets no conjugate of
 $\Rot$ nontrivially. So every double coset $HxRot$ has exactly $1080$ elements,
-and the quotient graph has exactly $81{,}648$ vertices. A Hamiltonian cycle,
+and the quotient multigraph has exactly $81{,}648$ vertices, each with $12$
+labelled edges. A Hamiltonian cycle,
 lifted to a word whose value is $g^k$ with $\gcd(k,45)=1$, is a Devil's
 algorithm of length $81{,}648$ by Lemma~\ref{lem:free}. The half-turn metric
-uses the same quotient, now $9$-regular. There a closing move gives value
+uses the same vertices, now with $18$ labelled edges at each vertex (at most
+$9$ distinct neighbours). There a closing move gives value
 $g^{34}$ on the second attempt, also in about 30 seconds.
 
 \begin{figure}[!htbp]
@@ -516,8 +560,8 @@ $g^{34}$ on the second attempt, also in about 30 seconds.
 \caption{The two layers of a $2\times2\times2$ cube, both seen from above, with
 the front edge at the bottom. The dot is the piece that starts at $UFR$; the red
 square is the piece $DBL$. Turning $U$ or $D$ gives the same state up to a
-whole-cube rotation ($xD\cdot y=xU$), so both are the same edge of the quotient
-graph $H\backslash G/\Rot$. They leave the cube in different frames, though:
+whole-cube rotation ($xD\cdot y=xU$), so both labels lead to the same vertex
+of the quotient multigraph $H\backslash G/\Rot$. They leave the cube in different frames, though:
 after $D$ the piece $DBL$ has moved relative to the fixed frame.}
 \label{fig:frames}
 \end{figure}
@@ -529,34 +573,109 @@ $k\in\{0,15,30\}$. Re-choosing the labels on the last ten steps of the cycle (fo
 example $D$ in place of $U$) steers the value. We found $k=14$ after three
 rotation attempts, in about 30 seconds.
 
-\section{Verification}
+\section{Verification}\label{sec:verify}
 
-The searches use coordinate-based move tables. The words were checked by a
-second program that models the $24$ stickers geometrically from 3D rotations and
-shares no code with the search. It checks:
+The searches use coordinate-based move tables. The lower bounds rest on the
+exhaustive order and parity tables (Tables~\ref{tab:types}
+and~\ref{tab:orders}) and on Appendix~\ref{app:partitions}. The upper bounds
+rest only on the four words, and those are checked by a second program,
+\texttt{verify.py} and \texttt{verify\_free.py}, that shares no code with the
+search.
+
+\paragraph{Representation.} The verifier builds the cube from 3D geometry. A
+\emph{sticker slot} is a pair (cubie position in $\{\pm1\}^3$, outward unit
+normal along one axis), which gives $24$ slots. A state is the array of the
+$24$ sticker colours, where a colour is the face (normal) that sticker has when
+solved. A face turn is the permutation of slots obtained by rotating the
+positions and normals of one layer by $90^\circ$ about its axis, with explicit
+integer rotation matrices; a half turn is the square of a quarter turn.
+Applying a move $\pi$ maps a state $c$ to $c'$ with $c'_j=c_{\pi(j)}$. Each of
+the eight corners carries a distinct set of three colours, so a colour state
+determines the position of every corner and its twist: distinct elements of
+$G$ give distinct colour states.
+
+\paragraph{Rotations and canonical form.} The $24$ whole-cube rotations are
+generated by the three $90^\circ$ rotations of all $24$ slots about the
+coordinate axes; closing this set under composition gives exactly $24$
+permutations, which the verifier asserts. A state $c$ is packed into a
+$72$-bit key (the $24$ colours as base-$6$ digits). In the free model its
+canonical key is the smallest key among the $24$ rotated copies $c\circ\rho$.
+Two states have the same canonical key iff they differ by a whole-cube
+rotation, that is, iff they lie in the same coset $x\Rot$. A state counts as
+solved iff every face shows one colour, which for legal states means it lies
+in $\Rot$.
+
+\paragraph{What is checked.} For each word $w$, read token by token from the
+file:
 \begin{enumerate}
-\item that a breadth-first search over sticker states finds $3{,}674{,}160$
-  positions (the coordinate engine separately reproduces the known
-  distance distributions, God's numbers $14$ and $11$);
-\item the order of $\val(w)$;
-\item that the $\ord(\val(w))\cdot L$ prefixes contain all $3{,}674{,}160$
-  positions, up to rotation in the free model (Lemmas~\ref{lem:prefix}
-  and~\ref{lem:free});
-\item that random scrambles (200 per fixed-corner word; 30 in random orientations
-  for each free word) are solved by blindly repeating $w$.
+\item With one corner fixed, a breadth-first search over sticker states, from
+  solved and using the six quarter turns, finds $3{,}674{,}160$ states. This is
+  $|G|=N$. (The coordinate engine of the search separately reproduces the known
+  distance distributions, God's numbers $14$ and $11$.)
+\item Starting from the solved state, the verifier applies $w$ again and again
+  and records the state before every move, until the state is exactly solved
+  again. The number $m$ of passes is $\ord(\val(w))$, and the $mL$ recorded
+  states are the positions $q$ for $q\in HP_0$, the prefixes of $w^m$.
+\item It counts the distinct recorded states, or the distinct canonical keys
+  in the free model, and requires the count to be $N$.
+\item It simulates the definition directly from random scrambles (200 for each
+  fixed-corner word; 30 for each free word, each in a random orientation) and
+  checks that blindly repeating $w$ reaches a solved state within $mL$ moves.
 \end{enumerate}
-As a sanity check of the whole pipeline, brute force on Anttila's 24-state
-half-turn toy puzzle returns his value $7$. The words and their SHA-256 hashes
+
+\paragraph{Why the count proves coverage.} With one corner fixed, step~1 shows
+that $G$ has exactly $N$ elements, so $N$ distinct prefix states means the
+prefixes of $w^m$ are all of $G$. By Lemma~\ref{lem:prefix} (inversion is a
+bijection) every starting position is then solved by some prefix. In the free
+model, the canonical keys of the prefix states are the cosets $q\Rot$, and
+$|G/\Rot|=8!\cdot3^7/24=N$. So $N$ distinct keys means
+$\bigcup_{q\in HP_0}q\Rot=G$, which is exactly the condition in the proof of
+Lemma~\ref{lem:free}. Step~4 is not needed for the proof. It is a check that
+the verifier and the definition agree.
+
+\paragraph{Certificate.} \texttt{certificate.py} uses the verifier's functions
+only. For each word it records the SHA-256 hash, the length, the order of the
+value, the exponent $k$ with $\val(w)=g^k$ for the generator $g$ named in
+Section~\ref{sec:upper}, and the coverage count. It writes them to
+\texttt{results/certificate.json}. The exponents it finds independently,
+$k=11,31,14,34$, are the voltages reported by the searches. The full hashes
 are:
 
 \medskip
-\noindent{\small
+\noindent{\footnotesize
 \begin{tabular}{@{}lrl@{}}
-\texttt{results/w.txt} (QTM) & $102{,}061$ & \texttt{a7577ae0\dots 22b66700} \\
-\texttt{results/w\_htm.txt} (HTM) & $102{,}060$ & \texttt{959ab7ef\dots 5693edb3} \\
-\texttt{results/w\_free.txt} (free, QTM) & $81{,}648$ & \texttt{81479ecb\dots 2050f237} \\
-\texttt{results/w\_free\_htm.txt} (free, HTM) & $81{,}648$ & \texttt{6403ad5a\dots 222e9a97} \\
+\texttt{results/w.txt} & $102{,}061$ & {\scriptsize\texttt{a7577ae03b6abafe48d5697d7e731637105a471bd826b20d7fcdbd4822b66700}} \\
+\texttt{results/w\_htm.txt} & $102{,}060$ & {\scriptsize\texttt{959ab7efd73f6b11b34cb7567cfccb004311cb8dc23011bb43f2790c5693edb3}} \\
+\texttt{results/w\_free.txt} & $81{,}648$ & {\scriptsize\texttt{81479ecb8635791f0c74ee63fc0158c86285a7cfeab7163e8ae736862050f237}} \\
+\texttt{results/w\_free\_htm.txt} & $81{,}648$ & {\scriptsize\texttt{6403ad5aa67544d99c10042c5b4ee9e4fabeec07fbf6bc6ae3b668af222e9a97}} \\
 \end{tabular}}
+
+\paragraph{Reproducing the checks.} We used Python 3.13.18 and NumPy 2.5.3;
+the searches also use Numba 0.68.1. The commands, run from the repository
+root, are:
+
+\medskip
+\noindent{\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{python3 verify.py results/w.txt} & fixed corner, quarter-turn (about 7 min) \\
+\texttt{python3 verify.py results/w\_htm.txt} & fixed corner, half-turn \\
+\texttt{python3 verify\_free.py results/w\_free.txt} & free, quarter-turn \\
+\texttt{python3 verify\_free.py results/w\_free\_htm.txt} & free, half-turn \\
+\texttt{python3 certificate.py} & writes \texttt{results/certificate.json} (about 2 min) \\
+\texttt{python3 cycle\_types.py} & Tables~\ref{tab:types}, \ref{tab:orders} and Appendix~\ref{app:partitions} \\
+\texttt{python3 toy\_test.py} & toy puzzle: value $7$, and $126$ words of length $7$ \\
+\addlinespace
+\texttt{python3 search.py 1 qtm}, \texttt{search.py 1 htm} & regenerate \texttt{w.txt}, \texttt{w\_htm.txt} \\
+\texttt{python3 freesearch.py 1 0 qtm}, \texttt{\dots\ htm} & regenerate \texttt{w\_free.txt}, \texttt{w\_free\_htm.txt} \\
+\end{tabular}}
+
+\medskip
+\noindent With seed~$1$ the four searches regenerate the four word files
+byte for byte, each in under a minute.
+
+\medskip
+\noindent The logs of these runs, and of the searches for seeds $1$ to $3$,
+are in \texttt{results/}.
 
 \section{Discussion and open problems}
 
@@ -638,5 +757,37 @@ Section~6, and the author takes responsibility for the content.
   \emph{Discrete Math.} 14:359--364, 1976.
 \end{thebibliography}
 }
+
+\appendix
+\section{Cycle types and element orders}\label{app:partitions}
+
+A corner arrangement is a permutation of the corners together with a twist
+($0$, $1$ or $2$) for each corner, with total twist $0 \bmod 3$. A $k$-cycle
+whose twists sum to $0$ has order $k$; otherwise it has order $3k$. The order of
+an element is the lcm of the orders of its cycles. Because the total twist is
+$0$, the set of twisted cycles can be any set of cycles except a single one:
+twists $1$ and $2$ on two cycles, or $1$ on each of three, and so on, sum
+to $0$. Fixed corners are $1$-cycles and are included in the partition; a
+twisted fixed corner has order $3$. With one corner held fixed the remaining
+seven corners still have total twist $0$, because the fixed corner is never
+twisted.
+
+Table~\ref{tab:partitions} lists every cycle type, its parity (a $k$-cycle is
+odd iff $k$ is even), and every order it can have under this rule. Reading off
+the last column proves the order claims of Theorem~\ref{thm:lower}: the
+maximum is $36$ (type $4+3$, odd) with seven corners and $45$ (type $5+3$,
+even) with eight, and the next orders are $30$ and $36$ respectively. The
+table is generated by \texttt{python3 cycle\_types.py -{}-latex}; the same script
+counts the elements of each type and checks the totals against the
+exhaustive Table~\ref{tab:orders}.
+
+\begin{table}[!htbp]
+\centering
+\input{partitions.tex}
+\caption{Every cycle type of the corners, with its parity and every element
+order it allows; $1^k$ stands for $k$ fixed corners. (a)~One corner fixed: the $15$ partitions of $7$.
+(b)~All faces turning: the $22$ partitions of $8$.}
+\label{tab:partitions}
+\end{table}
 
 \end{document}
