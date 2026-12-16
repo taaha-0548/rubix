@@ -5,12 +5,14 @@ Model: corner DBL held fixed, generators U, R, F. N = |G| = 3,674,160.
 
 | Metric | Previous bounds | This work |
 |---|---|---|
-| Quarter-turn (U, U', R, R', F, F') | 102,060 to 2,886,840 (Anttila 2013) | **exactly 102,061** |
+| Quarter-turn (U, U', R, R', F, F') | 102,060 to 2,886,840 (Anttila 2013); **exactly 102,061, Khoo 2024** | **exactly 102,061** (independent proof and word) |
 | Half-turn (adds U2, R2, F2) | none found | **exactly 102,060** |
 | Free orientation (all 6 faces, solved in any orientation) | lower bound 81,648 (Kwiatkowski via Anttila 2013; Norskog 2012) | **exactly 81,648** |
 | Free orientation, half-turn (adds the six half turns) | none found | **exactly 81,648** |
 
 Both are proved by a matching lower bound (Theorem 1) and an explicit word, independently verified: `results/w.txt` and `results/w_htm.txt`.
+
+**Priority.** The quarter-turn fixed-corner value 102,061 was proved first by Ashley Khoo (blog post 1 Dec 2024, https://errorgorn.github.io/2024/12/01/Devil.html; code and word at https://github.com/errorgorn/Devil; the work dates to 2022 and was set as the problem "Devil" in Hello 2022 on codebreaker.xyz). Khoo's lower bound checks the parity of order-36 elements by computer; ours is the cycle-type argument below. Khoo's construction is the same coset/voltage method as Lemma 2. We found Khoo's work after finishing ours. `check_khoo.py` relabels Khoo's word (U, L, F with DRB fixed) into our frame (L→F, F→R, a rotation about U), and `verify.py` accepts it (`results/verify_khoo.log`). New here: the half-turn value 102,060, both free-orientation values 81,648, the double-coset extension and the label subtlety in it, the cycle-type proofs, and the independent verifier and certificate.
 
 A **Devil's algorithm** is a word w such that, from every starting position, repeating w passes through the solved state. Solvedness is checked after every move, including move 0. The **Devil's number** is the length of the shortest one.
 

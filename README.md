@@ -6,16 +6,16 @@ A **Devil's algorithm** is one fixed move sequence that solves any scrambled cub
 
 | Metric | Devil's number | Certificate |
 |---|---|---|
-| Quarter-turn, one corner fixed | **102,061** (previous bounds: 102,060 to 2,886,840) | `results/w.txt` |
+| Quarter-turn, one corner fixed | **102,061**, first proved by Ashley Khoo (2024); independent proof and word here | `results/w.txt` |
 | Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
 | Free orientation, quarter-turn (all six faces, any orientation counts as solved) | **81,648** | `results/w_free.txt` |
 | Free orientation, half-turn (adds U2, R2, F2, D2, L2, B2) | **81,648** | `results/w_free_htm.txt` |
 
-Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
+Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. The free-orientation value 81,648 and the half-turn value 102,060 are, as far as we know, new; the fixed-corner quarter-turn value is Khoo's theorem, which we re-prove. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
 **Write-up.** A short note is in [`paper/devils_number_222.pdf`](paper/devils_number_222.pdf) (LaTeX source alongside).
 
-**Credit.** Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The order-45 move U R' D D is due to David Singmaster. Norskog's Hamiltonian paths gave the previous upper bound.
+**Credit.** Ashley Khoo proved the fixed-corner quarter-turn Devil's number 102,061 first (project from 2022, set as the problem "Devil" in the contest Hello 2022 on codebreaker.xyz, written up in 2024: [blog post](https://errorgorn.github.io/2024/12/01/Devil.html), [code and word](https://github.com/errorgorn/Devil)), using the coset-and-voltage method we also use. Our verifier accepts Khoo's word after a relabelling (`check_khoo.py`). Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The order-45 move U R' D D is due to David Singmaster. Norskog's Hamiltonian paths gave the previous upper bound.
 
 ## Reproduce
 
@@ -30,6 +30,11 @@ python3 certificate.py                          # writes results/certificate.jso
 python3 cycle_types.py                          # order/parity counts by cycle type, cross-checked
 python3 cycle_types.py --latex                  # regenerates paper/partitions.tex (appendix table)
 python3 toy_test.py                             # toy puzzle: 7, and 126 words of length 7
+
+# Khoo's 2024 word (optional; needs network)
+curl -sLO https://raw.githubusercontent.com/errorgorn/Devil/main/cpp/devil.txt
+python3 check_khoo.py devil.txt khoo_word.txt   # relabel U,L,F (DRB fixed) to U,F,R (DBL fixed)
+python3 verify.py khoo_word.txt                 # accepted: order 36, all 3,674,160 positions
 
 python3 search.py 1 qtm                         # regenerates results/w.txt
 python3 search.py 1 htm                         # regenerates results/w_htm.txt
@@ -51,6 +56,7 @@ With seed 1 the four searches regenerate the committed word files byte for byte 
 | `schreier.py`, `search.py` | coset graph and Hamiltonian-path search |
 | `devil.py` | coverage checker |
 | `verify.py` | independent verifier |
+| `check_khoo.py` | relabels Khoo's published word into our notation for `verify.py` |
 | `certificate.py` | machine-readable certificate from the verifiers (`results/certificate.json`) |
 | `cube2free.py`, `freesearch.py` | free-orientation engine and search |
 | `verify_free.py` | independent free-orientation verifier |
