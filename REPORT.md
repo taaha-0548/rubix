@@ -43,7 +43,7 @@ Equivalently, w traces a closed walk in the Schreier coset graph Γ_C = C\Cay(G,
 
 Found voltages: QTM g^11, HTM g^31.
 
-Seeds 1, 2 and 3 all succeed in QTM within about 2 to 20 seconds. The problem is not delicate once Lemma 2 is in place.
+Seeds 1, 2 and 3 all succeed in QTM in about 13 to 18 seconds, with voltages g^11, g^1 and g^25. Seed 1 reproduces `results/w.txt` byte for byte. Logs, the seed 2 and 3 words and their `verify.py` logs are in `results/seeds/`. The problem is not delicate once Lemma 2 is in place.
 
 ## Verification
 `verify.py` is a separate implementation. It shares no code with the search and models the 24 stickers from 3D rotations. It checks:
@@ -89,5 +89,5 @@ So the free-orientation Devil's number is 81,648 in both metrics. Allowing half 
 
 ## Open next steps
 - **Other puzzles:** Pyraminx, Skewb, Square-1 and other small groups, where the same pipeline should settle the Devil's number.
-- **3x3x3.** Theorem 1's counting plus parity gives a lower bound. Γ_C has about 3.4·10^16 vertices, so the construction needs new ideas, for example nested coset lifts.
+- **3x3x3.** Every element of order 1260 is even, and |G|/1260 is even, so parity does not raise the counting bound |G|/1260. It does rule out Anttila's conjectured |G|/1260 + 1 in QTM: that length would need value order > 1259, so exactly 1260, so an even value, but an odd-length QTM word has an odd value. So the QTM Devil's number is |G|/1260 or at least |G|/1260 + 2. Γ_C has about 3.4·10^16 vertices, so the construction needs new ideas, for example nested coset lifts.
 - **Formalise** Lemmas 1 and 2 and the certificate check in Lean.

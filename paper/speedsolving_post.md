@@ -52,7 +52,7 @@ The key reformulation: w is a Devil's algorithm exactly when the prefixes of w m
 
 1. Has anyone shown any of these values before, in a thread or a private result I missed? I checked mersenneforum 16597, the speedsolving Hamiltonian-circuit threads, r/Cubers, and Anttila's page.
 2. Please try the checkers and try to break them.
-3. Natural next targets: Pyraminx, Skewb, Square-1. For the 3x3x3, the same order + parity argument gives a rigorous lower bound, but a matching construction needs new ideas.
+3. Natural next targets: Pyraminx, Skewb, Square-1. For the 3x3x3, every element of order 1260 is even, so parity does not raise the bound |G|/1260, but it does rule out Anttila's guess |G|/1260 + 1 in QTM (an odd-length QTM word has an odd value, and that length would need order 1260). A matching construction needs new ideas.
 
 A short write-up (PDF) is in the repo under `paper/`.
 

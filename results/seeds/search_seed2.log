@@ -1,0 +1,7 @@
+g = U U R' U F' order 36
+cosets 102060, loops 216, (0.6s)
+metric qtm, goal length 102061, closing steps 2
+target endpoints: 28
+path length 102060/102060, iterations 285365, rotations 183306 (12.2s)
+try 1: closing via U F, voltage g^1, coverage 3674160/3674160, period 36
+FOUND Devil's algorithm of length 102061 (13.4s)
