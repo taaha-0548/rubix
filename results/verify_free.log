@@ -1,4 +1,4 @@
 word length 81648
-order of w: 45; prefixes walked: 3674160; distinct states up to rotation: 3674160 (15s)
-30 random scrambles (random orientation) solved by repeating w; max moves 3465870 (<= 3674160) (101s)
+order of w: 45; prefixes walked: 3674160; distinct states up to rotation: 3674160 (19s)
+30 random scrambles (random orientation) solved by repeating w; max moves 3445037 (<= 3674160) (124s)
 VERIFIED: free-orientation Devil's algorithm of length 81648
