@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 results/w_seed*.txt
+paper/*.aux
+paper/*.log
+paper/*.out
