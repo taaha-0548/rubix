@@ -40,8 +40,8 @@ Cube. In 2013 he gave bounds of $102{,}060$ and $2{,}886{,}840$ (quarter-turn
 metric, one corner fixed) and conjectured that the answer is $102{,}061$.
 We prove this conjecture. We also determine the Devil's number in the half-turn
 metric ($102{,}060$), and in the setting where all six faces turn and any
-orientation of the solved cube counts as solved ($81{,}648$, matching the
-order-45 lower bound noted by Kwiatkowski, Anttila and Norskog).
+orientation of the solved cube counts as solved ($81{,}648$ in both metrics,
+matching the order-45 lower bound noted by Kwiatkowski, Anttila and Norskog).
 The lower bounds come from the maximum element order together with a parity
 argument. The upper bounds are explicit words, found by reducing the problem
 to a Hamiltonian cycle with a prescribed ``voltage'' in a quotient of the
@@ -80,8 +80,9 @@ The Devil's number of the $2\times2\times2$ cube is
   (generators $U^{\pm1},R^{\pm1},F^{\pm1}$), proving Anttila's conjecture;
 \item $102{,}060$ in the half-turn metric with one corner fixed
   (generators $U^{\pm1},U^2,R^{\pm1},R^2,F^{\pm1},F^2$);
-\item $81{,}648$ in the quarter-turn metric with all six faces turning, where a
-  position counts as solved in any of its $24$ orientations.
+\item $81{,}648$ with all six faces turning, where a position counts as solved
+  in any of its $24$ orientations, in both the quarter-turn and the half-turn
+  metric.
 \end{enumerate}
 \end{theorem}
 
@@ -180,7 +181,8 @@ cube in different orientations. This freedom matters for the voltage
   and at least $102{,}060$ in the half-turn metric.
 \item With all faces turning, every element has order at most $45$, and all
   elements of order $45$ are even. The free-orientation Devil's number is at
-  least $3{,}674{,}160/45 = 81{,}648$.
+  least $3{,}674{,}160/45 = 81{,}648$ in either metric (half turns lie in the same
+  group, so they do not raise the maximum order).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -251,7 +253,9 @@ $H=\langle g\rangle$. A direct computation shows that $H$ meets no conjugate of
 $\Rot$ nontrivially. So every double coset $HxRot$ has exactly $1080$ elements,
 and the quotient graph has exactly $81{,}648$ vertices. A Hamiltonian cycle,
 lifted to a word whose value is $g^k$ with $\gcd(k,45)=1$, is a Devil's
-algorithm of length $81{,}648$ by Lemma~\ref{lem:free}.
+algorithm of length $81{,}648$ by Lemma~\ref{lem:free}. The half-turn metric
+uses the same quotient, now $9$-regular. There a closing move gives value
+$g^{34}$ on the second attempt, also in about 30 seconds.
 
 One subtlety arises. Lifting greedily with the first matching label tends to use
 only $U$, $R$, $F$. Such a word never moves the $DBL$ corner, so its value can
@@ -285,7 +289,8 @@ are:
 \begin{tabular}{@{}lrl@{}}
 \texttt{results/w.txt} (QTM) & $102{,}061$ & \texttt{a7577ae0\dots 2b66700} \\
 \texttt{results/w\_htm.txt} (HTM) & $102{,}060$ & \texttt{959ab7ef\dots 5693edb3} \\
-\texttt{results/w\_free.txt} (free) & $81{,}648$ & \texttt{81479ecb\dots 2050f237} \\
+\texttt{results/w\_free.txt} (free, QTM) & $81{,}648$ & \texttt{81479ecb\dots 2050f237} \\
+\texttt{results/w\_free\_htm.txt} (free, HTM) & $81{,}648$ & \texttt{6403ad5a\dots 222e9a97} \\
 \end{tabular}}
 
 \section{Discussion and open problems}
@@ -295,8 +300,8 @@ are small, and Hamiltonian cycles with a good voltage seem plentiful.
 Theorem~\ref{thm:main} gives, to our knowledge, the first exact Devil's numbers
 for a standard twisty puzzle beyond toy subgroups. Some natural next steps:
 \begin{itemize}
-\item \textbf{Other small puzzles.} The Pyraminx, Skewb and Square-1, and the
-  free-orientation half-turn Pocket Cube. The same pipeline should apply.
+\item \textbf{Other small puzzles.} The Pyraminx, Skewb and Square-1. The same
+  pipeline should apply.
 \item \textbf{The $3\times3\times3$ cube.} Anttila conjectured
   $|G|/1260+1$. Lemma~\ref{lem:prefix} plus a parity analysis of the
   order-$1260$ elements gives a rigorous lower bound. The quotient graph has

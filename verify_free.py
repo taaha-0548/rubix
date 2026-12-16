@@ -57,6 +57,7 @@ def build_moves():
         p = perm_for(lambda pos, a=axis, s=side: pos[a] == s, axis, q)
         mv[f] = p
         mv[f + "'"] = p[p[p]]
+        mv[f + "2"] = p[p]
     return mv
 
 

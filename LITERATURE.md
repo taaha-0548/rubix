@@ -39,7 +39,8 @@ As far as the sources above show:
 2. **The parity lower bound** (every order-36 element is odd, so 102,060 is impossible in QTM). New in written form. Anttila's coverage table hints at odd lengths but gives no proof.
 3. **Fixed corner, HTM: exactly 102,060.** New. No prior HTM bounds were found.
 4. **Free orientation: exactly 81,648.** New. The lower bound 81,648 was known from Kwiatkowski, Anttila and Norskog. The upper bound, a verified word of that length, is new, so the bound is tight.
-5. **Coset/voltage characterisation** of Devil's algorithms: Devil's number = min over cyclic C of a covering-walk problem on C\Cay(G,S), or on C\G/Rot with free orientation. New as applied here, though it is an elementary variant of the Factor Group Lemma.
-6. Not new: that Devil's algorithms exist (Norskog's Hamiltonian cycles), and both lower bounds of the form |G|/max order.
+5. **Free orientation, half-turn metric: exactly 81,648.** New. No prior bounds were found for this setting.
+6. **Coset/voltage characterisation** of Devil's algorithms: Devil's number = min over cyclic C of a covering-walk problem on C\Cay(G,S), or on C\G/Rot with free orientation. New as applied here, though it is an elementary variant of the Factor Group Lemma.
+7. Not new: that Devil's algorithms exist (Norskog's Hamiltonian cycles), and both lower bounds of the form |G|/max order.
 
 Caveat: once the reformulation was in place, the computations took seconds to minutes. Someone could have done this privately, which is why the speedsolving.com post is the next step before any formal submission.

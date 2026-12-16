@@ -24,7 +24,10 @@ N_TWIST = 2187
 N = N_PERM * N_TWIST          # 88,179,840
 N_STATES = N // 24            # 3,674,160 states up to rotation
 
-MOVE_NAMES = ["U", "U'", "R", "R'", "F", "F'", "D", "D'", "L", "L'", "B", "B'"]
+MOVE_NAMES = ["U", "U'", "R", "R'", "F", "F'", "D", "D'", "L", "L'", "B", "B'",
+              "U2", "R2", "F2", "D2", "L2", "B2"]   # 0..11 quarter turns, 12..17 half turns
+N_QTM = 12
+N_HTM = 18
 MOVE_INDEX = {n: i for i, n in enumerate(MOVE_NAMES)}
 
 _BASIC = {
@@ -62,6 +65,9 @@ def move_elements():
         q = (tuple(_BASIC[f][0]), tuple(_BASIC[f][1]))
         out.append(q)
         out.append(mul(mul(q, q), q))
+    for f in "URFDLB":
+        q = (tuple(_BASIC[f][0]), tuple(_BASIC[f][1]))
+        out.append(mul(q, q))
     return out
 
 

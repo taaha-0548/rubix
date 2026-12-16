@@ -17,7 +17,7 @@ I think this is now settled. Explicit algorithms and independent checkers are he
 
 - QTM, one corner fixed (U, R, F quarter turns): **exactly 102,061**. Anttila's conjecture is correct.
 - HTM, one corner fixed (adds U2, R2, F2): **exactly 102,060**.
-- All six faces turn, solved in any orientation: **exactly 81,648**.
+- All six faces turn, solved in any orientation: **exactly 81,648**, both in QTM and in HTM.
 
 **Why the lower bounds hold**
 

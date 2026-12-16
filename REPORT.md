@@ -8,6 +8,7 @@ Model: corner DBL held fixed, generators U, R, F. N = |G| = 3,674,160.
 | Quarter-turn (U, U', R, R', F, F') | 102,060 to 2,886,840 (Anttila 2013) | **exactly 102,061** |
 | Half-turn (adds U2, R2, F2) | none found | **exactly 102,060** |
 | Free orientation (all 6 faces, solved in any orientation) | lower bound 81,648 (Kwiatkowski via Anttila 2013; Norskog 2012) | **exactly 81,648** |
+| Free orientation, half-turn (adds the six half turns) | none found | **exactly 81,648** |
 
 Both are proved by a matching lower bound (Theorem 1) and an explicit word, independently verified: `results/w.txt` and `results/w_htm.txt`.
 
@@ -77,6 +78,14 @@ Model: all six faces turn (12 quarter turns), and "solved" means solved in any o
   - Lifting a cycle with U, R, F only never moves corner DBL, so the value can never generate H. g = U R' D D moves DBL, so the only reachable powers are g^0, g^15, g^30.
   - Re-choosing the labels on the last 10 steps fixes this.
   - An earlier commit wrongly reported this as a possible obstruction to 81,648. It was an artifact of the lift always taking the first matching label. An intermediate 81,650-move word found that way is superseded.
+
+### Free orientation, half-turn metric
+Same group and same solved set; the moves are the 12 quarter turns plus the 6 half turns (`python3 freesearch.py 1 0 htm`).
+- **Lower bound 81,648.** Half turns are elements of the same group, so the max order is still 45 and |w| ≥ 3,674,160/45 = 81,648. Parity gives nothing extra, since half turns are even and 81,648 is even anyway.
+- **Matching word** `results/w_free_htm.txt`: the same quotient graph H\G/Rot with H = ⟨U R' D D⟩, now of degree 9. Hamiltonian path plus one closing move, value h^34 (gcd(34, 45) = 1), found on the second try in about 27 s.
+- `verify_free.py` (now also models half turns) independently confirms it: `results/verify_free_htm.log`.
+
+So the free-orientation Devil's number is 81,648 in both metrics. Allowing half turns does not help, because the bottleneck is the element order, not the move set.
 
 ## Open next steps
 - **Other puzzles:** Pyraminx, Skewb, Square-1 and other small groups, where the same pipeline should settle the Devil's number.

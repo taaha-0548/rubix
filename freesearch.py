@@ -19,7 +19,8 @@ If H acts freely on G/Rot, there are 3,674,160 / m double cosets. A Hamiltonian
 cycle in the quotient graph whose lift w lies in H and generates H gives a Devil's
 algorithm of length exactly 3,674,160 / m, matching the lower bound.
 
-Run:  python3 freesearch.py [seed] [extra]   (default extra=0 -> length 81,648; extra=2 -> 81,650)
+Run:  python3 freesearch.py [seed] [extra] [qtm|htm]
+      (default extra=0 -> length 81,648; htm adds the six half turns)
 """
 import json
 import math
@@ -80,17 +81,17 @@ def label_double_cosets(gcp, gco, rpt, rtt, rgen, perms, twists, n):
 
 
 @nb.njit(cache=True)
-def quotient_adj(label, reps, mpt, mtt):
+def quotient_adj(label, reps, mpt, mtt, nm):
     k = reps.shape[0]
-    adj = np.empty((k, 12), dtype=np.int32)
+    adj = np.empty((k, nm), dtype=np.int32)
     for v in range(k):
-        for m in range(12):
+        for m in range(nm):
             adj[v, m] = label[rmul(reps[v], m, mpt, mtt)]
     return adj
 
 
 @nb.njit(cache=True)
-def lift(path_closed, label, mpt, mtt):
+def lift(path_closed, label, mpt, mtt, nm):
     """Lift a closed vertex walk (path_closed[0] == path_closed[-1]) to a word."""
     L = path_closed.shape[0] - 1
     word = np.empty(L, dtype=np.int64)
@@ -98,7 +99,7 @@ def lift(path_closed, label, mpt, mtt):
     for t in range(L):
         target = path_closed[t + 1]
         found = -1
-        for m in range(12):
+        for m in range(nm):
             if label[rmul(x, m, mpt, mtt)] == target:
                 found = m
                 break
@@ -134,7 +135,9 @@ def free_coverage(word, mpt, mtt, rpt, rtt, n):
             return -1, reps
 
 
-def main(seed=1, extra=0):
+def main(seed=1, extra=0, metric="qtm"):
+    nm = cf.N_QTM if metric == "qtm" else cf.N_HTM
+    suffix = "" if metric == "qtm" else "_htm"
     os.makedirs("results", exist_ok=True)
     t0 = time.time()
     out = {}
@@ -159,7 +162,7 @@ def main(seed=1, extra=0):
         for p, cnt in ((0, e), (1, od)):
             if cnt and o > 1:
                 L = math.ceil(cf.N_STATES / o)
-                if L % 2 != p:
+                if metric == "qtm" and L % 2 != p:   # every quarter turn is odd
                     L += 1
                 rows.append((L, o, p))
     rows.sort()
@@ -179,7 +182,7 @@ def main(seed=1, extra=0):
     nv = len(reps)
     print(f"double cosets {nv}, sizes {smin}..{smax} ({time.time()-t0:.0f}s)")
     assert smin == smax == m * 24, "H does not act freely"
-    adj = quotient_adj(label, reps, mpt, mtt)
+    adj = quotient_adj(label, reps, mpt, mtt, nm)
     B = int(label[0])
     # Close the Hamiltonian path back to B in (1 + extra) moves, so the length is
     # 81,647 + 1 + extra. extra = 0 targets 81,648; extra = 2 targets 81,650.
@@ -215,13 +218,13 @@ def main(seed=1, extra=0):
         """All label choices from element x along vertices verts[i:], then `close`
         free moves ending in base vertex B."""
         if i < len(verts):
-            for mv_ in range(12):
+            for mv_ in range(nm):
                 y = int(cf.rmul(x, mv_, mpt, mtt))
                 if label[y] == verts[i]:
                     for z, t in tails(y, verts, i + 1):
                         yield z, [mv_] + t
             return
-        for tail in itertools.product(range(12), repeat=close):
+        for tail in itertools.product(range(nm), repeat=close):
             z = x
             for mv_ in tail:
                 z = int(cf.rmul(z, mv_, mpt, mtt))
@@ -234,7 +237,7 @@ def main(seed=1, extra=0):
             print("rotation budget exhausted")
             return None
         head = path[: n - T].astype(np.int32)
-        word0, xmid = lift(head, label, mpt, mtt)        # first-choice lift up to step n-T-1
+        word0, xmid = lift(head, label, mpt, mtt, nm)        # first-choice lift up to step n-T-1
         for x, tail in tails(int(xmid), path[n - T:], 0):
             k = dlog.get(x)
             if k is None or math.gcd(k, m) != 1:
@@ -244,13 +247,13 @@ def main(seed=1, extra=0):
             print(f"try {tries}: length {len(word)}, value h^{k}, coverage {cnt}/{cf.N_STATES}, "
                   f"period {per}")
             if cnt == cf.N_STATES:
-                fname = "results/w_free.txt"
+                fname = f"results/w_free{suffix}.txt"
                 with open(fname, "w") as f:
                     f.write(cf.fmt(word) + "\n")
-                out.update({"length": int(len(word)), "h_word": cf.fmt(gword), "voltage_k": k,
+                out.update({"metric": metric, "length": int(len(word)), "h_word": cf.fmt(gword), "voltage_k": k,
                             "seed": seed, "tries": tries, "relabelled_tail_steps": T,
                             "seconds": time.time() - t0})
-                json.dump(out, open("results/search_free.json", "w"), indent=1)
+                json.dump(out, open(f"results/search_free{suffix}.json", "w"), indent=1)
                 print(f"FOUND free-orientation Devil's algorithm of length {len(word)} "
                       f"({time.time()-t0:.0f}s)")
                 return word
@@ -261,4 +264,5 @@ def main(seed=1, extra=0):
 
 if __name__ == "__main__":
     main(int(sys.argv[1]) if len(sys.argv) > 1 else 1,
-         int(sys.argv[2]) if len(sys.argv) > 2 else 0)
+         int(sys.argv[2]) if len(sys.argv) > 2 else 0,
+         sys.argv[3] if len(sys.argv) > 3 else "qtm")

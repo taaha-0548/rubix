@@ -8,7 +8,8 @@ A **Devil's algorithm** is one fixed move sequence that solves any scrambled cub
 |---|---|---|
 | Quarter-turn, one corner fixed | **102,061** (previous bounds: 102,060 to 2,886,840) | `results/w.txt` |
 | Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
-| Free orientation (all six faces, any orientation counts as solved) | **81,648** | `results/w_free.txt` |
+| Free orientation, quarter-turn (all six faces, any orientation counts as solved) | **81,648** | `results/w_free.txt` |
+| Free orientation, half-turn (adds U2, R2, F2, D2, L2, B2) | **81,648** | `results/w_free_htm.txt` |
 
 Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
