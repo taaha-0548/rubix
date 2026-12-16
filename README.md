@@ -2,15 +2,15 @@
 
 A **Devil's algorithm** is one fixed move sequence that solves any scrambled cube if you keep repeating it and stop when the cube is solved. The **Devil's number** is the length of the shortest one.
 
-**Result.** For the 2x2x2 Pocket Cube (one corner fixed):
+**Result.** For the 2x2x2 Pocket Cube:
 
 | Metric | Devil's number | Certificate |
 |---|---|---|
-| Quarter-turn | **102,061** (previous bounds: 102,060 to 2,886,840) | `results/w.txt` |
-| Half-turn | **102,060** | `results/w_htm.txt` |
+| Quarter-turn, one corner fixed | **102,061** (previous bounds: 102,060 to 2,886,840) | `results/w.txt` |
+| Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
 | Free orientation (all six faces, any orientation counts as solved) | **81,648 or 81,650** (81,650 achieved; 81,648 conjectured impossible) | `results/w_free.txt` |
 
-Both match a proven lower bound, and both words are checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
+The first two match a proven lower bound. For free orientation, 81,650 is achieved against a proven lower bound of 81,648. Every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
 | File | Purpose |
 |---|---|
