@@ -9,6 +9,8 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -149,7 +151,129 @@ So, if $|G|/|C|=L$, a Devil's algorithm of length $L$ is exactly a Hamiltonian
 cycle of the coset graph whose lift has value a generator of $C$. This is a
 version of the Factor Group Lemma used for Hamiltonicity of Cayley graphs (see
 e.g.~\cite{kutnar}), with two changes: $C$ need not be normal, and covering walks
-replace cycles.
+replace cycles. Figure~\ref{fig:cover} shows the picture behind the search: the
+quotient is small, and the lift of one closed walk, repeated, sweeps out all of $G$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, v/.style={circle,fill=black,inner sep=1.2pt}]
+% (a) the coset graph
+\begin{scope}
+  \foreach \i in {0,...,7} \coordinate (q\i) at ({90-45*\i}:1.5);
+  \foreach \a/\b in {0/3,1/5,2/6,4/7,0/5,3/6} \draw[gray!45] (q\a) -- (q\b);
+  \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6,6/7}
+    \draw[->,very thick,blue!70!black,shorten >=2pt,shorten <=2pt] (q\a) -- (q\b);
+  \draw[->,very thick,red!75!black,dashed,shorten >=2pt,shorten <=2pt] (q7) -- (q0);
+  \foreach \i in {0,...,7} \node[v] at (q\i) {};
+  \node[above=1pt] at (q0) {$C$};
+  \node[above left=0pt] at (q7) {$Cy$};
+  \node[font=\small] at (0,-2.55) {(a) quotient $C\backslash\Cay(G,S)$, $|G|/|C|=8$};
+\end{scope}
+% (b) the lift: one ray per coset, m = 4 turns
+\begin{scope}[xshift=6.6cm]
+  \foreach \i in {0,...,7}
+    \draw[gray!50,densely dotted] ({90-45*\i}:0.35) -- ({90-45*\i}:{0.5+0.42*(3+\i/8)+0.3});
+  \foreach \t in {0,...,3} {
+    \draw[thick,blue!70!black,domain=\t:\t+0.875,samples=40,variable=\x]
+      plot ({90-360*\x}:{0.5+0.42*\x});
+    \draw[thick,red!75!black,dashed,domain=\t+0.875:\t+1,samples=8,variable=\x]
+      plot ({90-360*\x}:{0.5+0.42*\x});
+    \foreach \i in {0,...,7}
+      \node[circle,inner sep=1.2pt,draw=blue!70!black,fill=white]
+        at ({90-45*\i}:{0.5+0.42*(\t+\i/8)}) {};
+  }
+  \foreach \i in {0,...,7}
+    \node[circle,inner sep=1.2pt,fill=blue!70!black] at ({90-45*\i}:{0.5+0.42*(\i/8)}) {};
+  \node[circle,inner sep=1.2pt,draw=gray] (end) at (90:{0.5+1.68}) {};
+  \foreach \t/\l in {0/e,1/g,2/g^2,3/g^3}
+    \node[font=\scriptsize,fill=white,inner sep=0.5pt,anchor=north]
+      at ($(90:{0.5+0.42*\t})+(0,-0.07)$) {$\l$};
+  \node[font=\scriptsize,anchor=west] at ($(end)+(0.08,0)$) {$g^4=e$};
+  \node[font=\small] at (0,-2.55) {(b) lift to $G$, $m=|C|=4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Why ``prefixes meet every coset'' becomes ``find a Hamiltonian path with
+the right endpoint''. (a)~Vertices are the cosets $Cx$ of $C=\langle g\rangle$.
+A Devil's algorithm of the minimum length $|G|/|C|$ is a Hamiltonian path from
+$C$ (blue) plus one closing edge back to $C$ (red). (b)~Each dotted ray is one
+coset, holding its $m$ elements $g^jx$. One pass of $w$ (filled dots: its
+prefixes $P_0$) runs once around and ends at its value, here $g$. The next pass is
+the translate $gP_0$, one ring further out, and so on. After $m$ passes the walk
+has met every element of every coset, so the prefixes of $w^m$ are all of $G$
+(Lemma~\ref{lem:prefix}). If the value is $g^k$ with $\gcd(k,m)>1$, the walk
+returns to $e$ early and misses part of $G$. This is the voltage condition.}
+\label{fig:cover}
+\end{figure}
+
+\paragraph{A worked example.} Anttila's restricted pocket cube allows only the half
+turns $R$, $U$, $B$ (written as single letters). It has $24$ states, and his
+Devil's algorithm $w = R\,U\,R\,U\,R\,B\,R$ has length $7$ and value $g$ of
+order $4$. So $C=\langle g\rangle$ has $6$ cosets, and $7\ge 6$ prefixes are
+enough. Figure~\ref{fig:toy} shows Lemmas~\ref{lem:prefix} and~\ref{lem:coset} on
+this example. One pass of $w$ meets all six cosets (coset $C_1$ twice), and the
+$28$ prefixes of $w^4$ reach all $24$ states, with exactly $4$ repeats. Brute
+force over all shorter words confirms that $7$ is optimal, as Anttila found.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,
+    st/.style={circle,draw,minimum size=5.2mm,inner sep=0pt,font=\scriptsize},
+    p0/.style={st,fill=blue!18,draw=blue!70!black},
+    gh/.style={st,draw=gray!60,text=gray},
+    w/.style={->,thick,blue!70!black,shorten >=1pt,shorten <=1pt},
+    lab/.style={font=\scriptsize,inner sep=1pt}]
+% (a) quotient: six cosets
+\begin{scope}
+  \foreach \i in {0,...,5} \node[st] (c\i) at ({120-60*\i}:1.6) {$C_\i$};
+  \foreach \a/\b in {5/0,0/3,2/4} \draw[gray!55] (c\a) -- (c\b);
+  \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/1}
+    \draw[w] (c\a) -- (c\b);
+  \draw[w,red!75!black] (c1) to[bend right=40] (c0);
+  \foreach \a/\b/\m/\p in {1/2/U/0.5,2/3/R/0.5,3/4/U/0.5,4/5/R/0.5,5/0/U/0.5,
+                           0/3/B/0.3,1/5/B/0.3,2/4/B/0.5}
+    \path (c\a) -- node[lab,fill=white,pos=\p] {\m} (c\b);
+  \node[lab,fill=white] at ($(c0)!0.5!(c1)+(0,0.1)$) {R};
+  \node[font=\small] at (0,-2.45) {(a) quotient: one pass of $w$};
+\end{scope}
+% (b) the 24 states: column = coset, row = power of g
+\begin{scope}[xshift=3.9cm,yshift=2.4cm]
+  \def\dx{1.15} \def\dy{1.25}
+  \foreach \c in {0,...,5} \node[font=\scriptsize] at (\c*\dx,0.55) {$C_\c$};
+  \foreach \j/\t in {0/{e},1/{g},2/{g^2},3/{g^3}}
+    \node[font=\scriptsize,anchor=east] at (-0.4,-\j*\dy) {$\t\,\cdot$};
+  \node[font=\scriptsize,anchor=east,gray] at (-0.4,-4*\dy) {$g^4=e$};
+  % first-visit times of the 24 states along w^4
+  \foreach \c/\j/\n in {0/0/0,1/0/1,2/0/2,3/0/3,4/0/4,5/0/5,1/1/6,
+                        0/1/7,2/1/9,3/1/10,4/1/11,5/1/12,1/2/13,
+                        0/2/14,2/2/16,3/2/17,4/2/18,5/2/19,1/3/20,
+                        0/3/21,2/3/23,3/3/24,4/3/25,5/3/26}
+    \node[st] (s\c\j) at (\c*\dx,-\j*\dy) {\n};
+  \foreach \c/\j/\n in {0/0/0,1/0/1,2/0/2,3/0/3,4/0/4,5/0/5,1/1/6}
+    \node[p0] at (s\c\j) {\n};
+  \node[gh] (s04) at (0,-4*\dy) {0};
+  \node[gh] (s14) at (\dx,-4*\dy) {1};
+  \foreach \k [evaluate=\k as \kk using int(\k+1)] in {0,...,3} {
+    \draw[w] (s0\k) -- node[lab,above] {R} (s1\k);
+    \draw[w] (s1\k) -- node[lab,above] {U} (s2\k);
+    \draw[w] (s2\k) -- node[lab,above] {R} (s3\k);
+    \draw[w] (s3\k) -- node[lab,above] {U} (s4\k);
+    \draw[w] (s4\k) -- node[lab,above] {R} (s5\k);
+    \draw[w] (s5\k) to[out=-150,in=35] node[lab,pos=0.5,above,sloped] {B} (s1\kk);
+    \draw[w,red!75!black] (s1\kk) to[bend left=40] node[lab,below] {R} (s0\kk);
+  }
+\end{scope}
+\end{tikzpicture}
+\caption{Anttila's restricted pocket cube, with $w=R\,U\,R\,U\,R\,B\,R$
+(half turns) and $g=\val(w)$ of order~$4$. (a)~The quotient by
+$C=\langle g\rangle$ has six vertices. One pass of $w$ is a closed walk from
+$C_0$ that meets every vertex, and $C_1$ twice. (b)~All $24$ states, arranged
+with columns as cosets and rows as left translates by $g^j$. Each state is labelled
+with the first time it is reached while repeating $w$. Shaded: the prefixes $P_0$
+of one pass. Pass $j$ is the translate $g^jP_0$, one row lower, and after four
+passes the walk returns to $e$ (grey row) having reached every state, as
+Lemma~\ref{lem:prefix} requires.}
+\label{fig:toy}
+\end{figure}
 
 \begin{lemma}[Free orientation]\label{lem:free}
 Let $\mathcal S=\Rot$, $g=\val(w)$ and $H=\langle g\rangle$. Then $w$ is a Devil's
@@ -166,9 +290,10 @@ most $|H|\cdot 24$ elements.
 Since every rotation conjugates face turns to face turns, the neighbours
 $\{HxsRot : s\in S\}$ of a double coset do not depend on the representative $x$.
 So $H\backslash G/\Rot$ carries a well-defined quotient graph. Two different
-labels, such as $U$ and $D$, can lead to the same double coset while leaving the
-cube in different orientations. This freedom matters for the voltage
-(Section~\ref{sec:upper}).
+labels can lead to the same double coset while leaving the cube in different
+orientations. For example $D = U\,y'$, where $y'$ is a whole-cube rotation, so
+$xD\,\Rot = xU\,\Rot$ (Figure~\ref{fig:frames}); likewise $L\sim R$ and $B\sim F$.
+This freedom matters for the voltage (Section~\ref{sec:upper}).
 
 \section{Lower bounds}
 
@@ -206,25 +331,68 @@ $L\ge102{,}061$.
 twisted $3$-cycle (type $5+3$, even). No other cycle type has larger order.
 Apply Lemma~\ref{lem:free}.
 
-We confirmed all three statements by computing the order and parity of every
-element of both groups (Table~\ref{tab:orders}).
+Table~\ref{tab:types} lists the cycle types of largest order. Counting the
+elements of each type gives exactly the order and parity histogram that we
+computed by brute force over every element of both groups
+(Table~\ref{tab:orders}).
 \end{proof}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
-\begin{tabular}{@{}lrrrr@{}}
+\small
+\begin{tabular}{@{}llccrrr@{}}
 \toprule
-model & max order & elements (odd / even) & bound $\lceil N/m\rceil$ & with parity \\
+model & cycle type & order & parity & elements & $\lceil N/\text{order}\rceil$ & QTM bound \\
 \midrule
-fixed corner, QTM & $36$ & $204{,}120$ / $0$ & $102{,}060$ & $102{,}061$ \\
-                  & $30$ & $244{,}944$ / $0$ & $122{,}472$ & $122{,}473$ \\
-fixed corner, HTM & $36$ & $204{,}120$ / $0$ & $102{,}060$ & --- \\
-free, QTM         & $45$ & $0$ / $3{,}919{,}104$ & $81{,}648$ & $81{,}648$ \\
-                  & $36$ & $4{,}898{,}880$ / $0$ & $102{,}060$ & $102{,}061$ \\
+fixed corner & $4+3$     & $\mathrm{lcm}(12,9)=36$ & odd  & $204{,}120$ & $102{,}060$ & $102{,}061$ \\
+(7 corners)  & $5+2$     & $\mathrm{lcm}(15,6)=30$ & odd  & $244{,}944$ & $122{,}472$ & $122{,}473$ \\
+             & all others & $\le 18$               &      &             & $\ge204{,}120$ & \\
+\addlinespace
+free         & $5+3$     & $\mathrm{lcm}(15,9)=45$ & even & $3{,}919{,}104$ & $81{,}648$ & $81{,}648$ \\
+(8 corners)  & $4+3+1$   & $\mathrm{lcm}(12,9)=36$ & odd  & $4{,}898{,}880$ & $102{,}060$ & $102{,}061$ \\
+             & $5+2+1$   & $\mathrm{lcm}(15,6)=30$ & odd  & $7{,}838{,}208$ & $122{,}472$ & $122{,}473$ \\
+             & $7+1$     & $\mathrm{lcm}(21,3)=21$ & even & $8{,}398{,}080$ & $174{,}960$ & $174{,}960$ \\
 \bottomrule
 \end{tabular}
-\caption{The largest element orders, found by exhaustive computation over all
-$3{,}674{,}160$ (fixed corner) and $88{,}179{,}840$ (free) elements.}
+\caption{The cycle types of largest order. A $k$-cycle of corners has order $k$,
+or $3k$ if its twists do not sum to $0$; the total twist must be $0$. Here
+$N=3{,}674{,}160$ is the number of positions (up to rotation in the free model).
+In the quarter-turn metric the length must have the parity of the value, which
+gives the last column. Counts are by formula (\texttt{cycle\_types.py}) and agree
+with Table~\ref{tab:orders}.}
+\label{tab:types}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{fixed corner ($3{,}674{,}160$)} & \multicolumn{2}{c}{free ($88{,}179{,}840$)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+order & even & odd & even & odd \\
+\midrule
+1 & $1$ & --- & $1$ & --- \\
+2 & $945$ & $2{,}898$ & $10{,}395$ & $11{,}424$ \\
+3 & $40{,}418$ & --- & $355{,}994$ & --- \\
+4 & $51{,}030$ & $5{,}670$ & $1{,}122{,}660$ & $317{,}520$ \\
+5 & $40{,}824$ & --- & $108{,}864$ & --- \\
+6 & $126{,}630$ & $395{,}136$ & $4{,}352{,}670$ & $4{,}506{,}432$ \\
+7 & $524{,}880$ & --- & $4{,}199{,}040$ & --- \\
+8 & --- & --- & --- & $11{,}022{,}480$ \\
+9 & $215{,}460$ & --- & $2{,}340{,}576$ & --- \\
+10 & --- & $122{,}472$ & --- & $979{,}776$ \\
+12 & $408{,}240$ & $249{,}480$ & $7{,}144{,}200$ & $5{,}806{,}080$ \\
+15 & $326{,}592$ & --- & $4{,}790{,}016$ & --- \\
+18 & $102{,}060$ & $612{,}360$ & $7{,}348{,}320$ & $8{,}709{,}120$ \\
+21 & --- & --- & $8{,}398{,}080$ & --- \\
+30 & --- & $244{,}944$ & --- & $7{,}838{,}208$ \\
+36 & --- & $204{,}120$ & --- & $4{,}898{,}880$ \\
+45 & --- & --- & $3{,}919{,}104$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Number of elements of each order, split by corner-permutation parity,
+computed by brute force over every element of each group.}
 \label{tab:orders}
 \end{table}
 
@@ -257,8 +425,40 @@ algorithm of length $81{,}648$ by Lemma~\ref{lem:free}. The half-turn metric
 uses the same quotient, now $9$-regular. There a closing move gives value
 $g^{34}$ on the second attempt, also in about 30 seconds.
 
-One subtlety arises. Lifting greedily with the first matching label tends to use
-only $U$, $R$, $F$. Such a word never moves the $DBL$ corner, so its value can
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,
+    pc/.style={circle,fill=black,inner sep=1.7pt},
+    db/.style={rectangle,fill=red!75!black,inner sep=2.2pt}]
+\newcommand{\cubestate}[4]{%
+  \begin{scope}[shift={#1}]
+    \draw (0,0) rectangle (1,1); \draw (0.5,0)--(0.5,1) (0,0.5)--(1,0.5);
+    \draw (1.3,0) rectangle (2.3,1); \draw (1.8,0)--(1.8,1) (1.3,0.5)--(2.3,0.5);
+    \node[pc] at #2 {};
+    \node[db] at ($(1.3,0)+#3$) {};
+    \node[font=\scriptsize] at (0.5,-0.22) {top};
+    \node[font=\scriptsize] at (1.8,-0.22) {bottom};
+    \node at (1.15,1.3) {#4};
+  \end{scope}}
+\cubestate{(0,0)}{(0.75,0.25)}{(0.25,0.75)}{$x$}
+\cubestate{(5,1.3)}{(0.25,0.25)}{(0.25,0.75)}{$xU$}
+\cubestate{(5,-1.5)}{(0.75,0.25)}{(0.25,0.25)}{$xD$}
+\draw[->,thick] (2.5,0.7) -- node[above,font=\small] {$U$} (4.8,1.6);
+\draw[->,thick] (2.5,0.3) -- node[below,font=\small] {$D$} (4.8,-0.9);
+\draw[->,thick,red!75!black] (7.5,-0.45) to[bend right=40]
+  node[right,font=\small,align=left] {rotate the\\whole cube ($y$)} (7.5,1.4);
+\end{tikzpicture}
+\caption{The two layers of a $2\times2\times2$ cube, both seen from above, with
+the front edge at the bottom. The dot is the piece that starts at $UFR$; the red
+square is the piece $DBL$. Turning $U$ or $D$ gives the same state up to a
+whole-cube rotation ($xD\cdot y=xU$), so both are the same edge of the quotient
+graph $H\backslash G/\Rot$. They leave the cube in different frames, though:
+after $D$ the piece $DBL$ has moved relative to the fixed frame.}
+\label{fig:frames}
+\end{figure}
+
+One subtlety arises (Figure~\ref{fig:frames}). Lifting greedily with the first
+matching label tends to use only $U$, $R$, $F$. Such a word never moves the $DBL$ corner, so its value can
 equal $g^k$ only when $g^k$ fixes $DBL$, which happens only for
 $k\in\{0,15,30\}$. Re-choosing the labels on the last ten steps of the cycle (for
 example $D$ in place of $U$) steers the value. We found $k=14$ after three
@@ -278,7 +478,7 @@ shares no code with the search. It checks:
   positions, up to rotation in the free model (Lemmas~\ref{lem:prefix}
   and~\ref{lem:free});
 \item that random scrambles (200 per fixed-corner word; 30 in random orientations
-  for the free word) are solved by blindly repeating $w$.
+  for each free word) are solved by blindly repeating $w$.
 \end{enumerate}
 As a sanity check of the whole pipeline, brute force on Anttila's 24-state
 half-turn toy puzzle returns his value $7$. The words and their SHA-256 hashes
@@ -325,6 +525,7 @@ cycles gave the previous upper bounds. Mark Eichenlaub supplied the cycle-type
 argument for the order bound~$36$ quoted by Anttila.
 % TODO(author): state here how AI tools were used, as the venue requires.
 
+{\small
 \begin{thebibliography}{9}
 \bibitem{anttila} M.~Anttila. \emph{The Devil's Algorithm}.
   \url{http://anttila.ca/michael/devilsalgorithm/}, 2013.
@@ -342,5 +543,6 @@ argument for the order bound~$36$ quoted by Anttila.
 \bibitem{posa} L.~P\'osa. Hamiltonian circuits in random graphs.
   \emph{Discrete Math.} 14:359--364, 1976.
 \end{thebibliography}
+}
 
 \end{document}

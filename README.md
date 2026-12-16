@@ -21,6 +21,7 @@ Each value matches a proven lower bound, and every word is checked by an indepen
 |---|---|
 | `cube2.py` | group engine (coordinates, move tables, element orders) |
 | `analyze.py` | BFS validation, exhaustive order/parity table, lower bound |
+| `cycle_types.py` | order/parity counts by cycle type (formula), cross-checked against the exhaustive tables |
 | `toy_test.py` | half-turn-only cube sanity check (answer 7) |
 | `schreier.py`, `search.py` | coset graph and Hamiltonian-path search |
 | `devil.py` | coverage checker |
