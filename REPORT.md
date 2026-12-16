@@ -7,7 +7,7 @@ Model: corner DBL held fixed, generators U, R, F. N = |G| = 3,674,160.
 |---|---|---|
 | Quarter-turn (U, U', R, R', F, F') | 102,060 to 2,886,840 (Anttila 2013) | **exactly 102,061** |
 | Half-turn (adds U2, R2, F2) | none found | **exactly 102,060** |
-| Free orientation (all 6 faces, solved in any orientation) | 81,648 lower bound noted by Anttila | **exactly 81,648** |
+| Free orientation (all 6 faces, solved in any orientation) | lower bound 81,648 (Kwiatkowski via Anttila 2013; Norskog 2012) | **exactly 81,648** |
 
 Both are proved by a matching lower bound (Theorem 1) and an explicit word, independently verified: `results/w.txt` and `results/w_htm.txt`.
 
@@ -67,7 +67,7 @@ Model: all six faces turn (12 quarter turns), and "solved" means solved in any o
 
 **Result: the free-orientation Devil's number is exactly 81,648** (`results/w_free.txt`).
 
-- **Lower bound 81,648.** An exhaustive order table over all 88,179,840 elements gives max order **45**. Anttila (2013) observed this order-45 bound, citing Singmaster's U R' D D. Every order-45 element is even, so the parity of 81,648 is consistent. All other orders give >= 102,061.
+- **Lower bound 81,648.** An exhaustive order table over all 88,179,840 elements gives max order **45**. This bound was already known: Paul Kwiatkowski pointed it out to Anttila, whose page records it with Singmaster's order-45 sequence U R' D D, and Bruce Norskog stated it independently on mersenneforum (Aug 2012). Every order-45 element is even, so the parity of 81,648 is consistent. All other orders give >= 102,061.
 - **Matching word.**
   - H = ⟨U R' D D⟩ acts freely on states-up-to-rotation, so H\G/Rot has exactly 81,648 vertices (double cosets of size 1080).
   - A Hamiltonian cycle of this graph, lifted to a word whose value generates H, is a Devil's algorithm of length 81,648 (Lemma 2 with C replaced by H acting on G/Rot).
