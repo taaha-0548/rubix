@@ -61,8 +61,14 @@ python3 search.py 1 htm          # writes results/w_htm.txt
 python3 verify.py results/w.txt  # independent check
 ```
 
+## Free-orientation model (in progress)
+Model: all six faces turn (12 quarter turns) and "solved" means solved in any of the 24 orientations. |G| = 88,179,840; states up to rotation = 3,674,160. Engine: `cube2free.py`; search: `freesearch.py`; log: `results/freesearch_run.log`.
+
+- **Lower bound 81,648 (proven).** The exhaustive order table over all 88,179,840 elements gives max order **45**, and all order-45 elements are even. 3,674,160 / 45 = 81,648 is even, so parity does not raise it. The next candidate is order 36, giving 102,061.
+- **Upper bound 102,061.** The quarter-turn word `results/w.txt` uses only U, R, F, so corner DBL never moves. It is therefore also a Devil's algorithm in this model, which the free-model coverage check confirms (3,674,160 states, period 36).
+- **Search status.** With H = ⟨U R' D D⟩ (order 45), H acts freely on states-up-to-rotation: the quotient H\G/Rot has exactly 81,648 vertices, each a double coset of size 1080. A Hamiltonian cycle is found in about 3 s. However, its lift must lie in H itself, not just in H·Rot, and also generate H. No lift found so far meets this. A diagnosis of which condition fails is under way.
+
 ## Open next steps
-- **Free-orientation model** (all six faces, solved up to whole-cube rotation). Anttila notes max order 45 there, so the lower bound is about 81,648. Same method; needs a model of the rotation frame.
 - **Other puzzles:** Pyraminx, Skewb, Square-1 and other small groups, where the same pipeline should settle the Devil's number.
 - **3x3x3.** Theorem 1's counting plus parity gives a lower bound. Γ_C has about 3.4·10^16 vertices, so the construction needs new ideas, for example nested coset lifts.
 - **Formalise** Lemmas 1 and 2 and the certificate check in Lean.
