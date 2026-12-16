@@ -65,8 +65,13 @@ how short can a single sequence be that, applied over and over by someone who
 cannot see the cube, is guaranteed to hit the solved state? Such a sequence is a
 \emph{Devil's algorithm}. Any Hamiltonian path of the Cayley graph is one.
 Norskog found Hamiltonian cycles for both the $2\times2\times2$ and the
-$3\times3\times3$ cube~\cite{norskog,mersenne}. The question here is about the
-\emph{shortest} one. The idea is older than the sources we found: Anttila notes
+$3\times3\times3$ cube~\cite{norskog,norskog333}. More recently, Quan, Kim,
+Subercaseaux and Mackey~\cite{quan} proved that the quarter-turn Cayley graph of
+the $2\times2\times2$ cube is Hamilton-laceable: any two positions of opposite
+parity are joined by a Hamiltonian path. Each such path is a Devil's algorithm
+of length $3{,}674{,}159$, so it does not improve the upper bound below, and
+that paper does not consider the Devil's number. The question here is about the
+\emph{shortest} Devil's algorithm. The idea is older than the sources we found: Anttila notes
 that the Devil's algorithm had already been named about twenty years before his
 2013 page, but we could not locate that original source.
 
@@ -85,7 +90,6 @@ $U\,R'\,D\,D$, and the lower bound drops to $81{,}648$~\cite{anttila}. Norskog
 made the same observation independently~\cite{mersenne}. As far as we can
 tell, these bounds have not been improved since 2013.
 
-\newpage
 \begin{theorem}[Main result]\label{thm:main}
 The Devil's number of the $2\times2\times2$ cube is
 \begin{enumerate}
@@ -183,7 +187,13 @@ Devil's algorithm of length $L$ with $\langle \val(w)\rangle = C$ arises this
 way. This is a
 version of the Factor Group Lemma used for Hamiltonicity of Cayley graphs (see
 e.g.~\cite{kutnar}), with two changes: $C$ need not be normal, and covering walks
-replace cycles. Figure~\ref{fig:cover} shows the picture behind the search: the
+replace cycles. Building a Hamiltonian cycle out of the cosets of a cyclic
+subgroup is not new in this setting. The lowest level of Norskog's
+$3\times3\times3$ circuit is the cyclic group $\langle UR\rangle$ of order
+$105$, and one step strings $63$ cosets of $\langle U,R\rangle$ together by
+repeating a path equivalent to $R'D$, which has order $63$~\cite{norskog333}.
+Quan et al.\ similarly split the subgroup $\langle R,U\rangle$ of the
+$2\times2\times2$ into the cycles traced by repeating $RU$~\cite{quan}. Figure~\ref{fig:cover} shows the picture behind the search: the
 quotient is small, and the lift of one closed walk, repeated, sweeps out all of $G$.
 
 \begin{figure}[t]
@@ -368,8 +378,9 @@ twisted.
 
 (2) By Lemma~\ref{lem:prefix}, $L\ge \lceil N/\ord(g)\rceil$. If $\ord(g)\le 30$
 then $L\ge 122{,}472$. If $\ord(g)=36$ then $L\ge 102{,}060$. In the
-quarter-turn metric each move is a $4$-cycle of corners, hence odd, so
-$L\equiv$ the parity of $g$, which is odd. Since $102{,}060$ is even,
+quarter-turn metric each move is a $4$-cycle of corners, hence odd (so the
+quarter-turn Cayley graph is bipartite, as Quan et al.\ also note~\cite{quan}),
+and therefore $L\equiv$ the parity of $g$, which is odd. Since $102{,}060$ is even,
 $L\ge102{,}061$.
 
 (3) With eight corners, the order $45$ comes from a twisted $5$-cycle and a
@@ -572,7 +583,11 @@ for a standard twisty puzzle beyond toy subgroups. Some natural next steps:
   Devil's number of the $3\times3\times3$ cube is either $|G|/1260$ or at
   least $|G|/1260+2$. The quotient graph has
   about $3.4\cdot10^{16}$ vertices, so a matching construction would need
-  structure, for example nested coset lifts, rather than search.
+  structure rather than search. Norskog's Hamiltonian
+  circuit~\cite{norskog333} is already built that way, from the nested subgroups
+  $\langle UR\rangle<\langle U,R\rangle<\langle U,R,D\rangle<\langle
+  U,R,D,L\rangle<G$, joining cosets level by level; it is the natural starting
+  point.
 \item \textbf{A structural question.} For which groups and generating sets is
   the Devil's number exactly $\lceil |G|/\max\ord\rceil$, up to parity?
   Equivalently: when does some maximum-order cyclic subgroup admit a
@@ -606,8 +621,13 @@ Section~6, and the author takes responsibility for the content.
 \bibitem{norskog} B.~Norskog. Hamiltonian circuit for the entire $2\times2\times2$
   cube group. speedsolving.com forum, thread 34318, December 2011;
   \url{http://bruce.cubing.net/}.
+\bibitem{norskog333} B.~Norskog. A Hamiltonian circuit for Rubik's Cube.
+  \url{https://bruce.cubing.net/ham333/rubikhamiltonexplanation.html}, 2012.
 \bibitem{mersenne} B.~Norskog et al. Devil's Number for 2x2x2 Rubik's Cube.
   mersenneforum.org, thread 16597, 2012 (post \#13, 14 August 2012).
+\bibitem{quan} J.~Quan, N.~Kim, B.~Subercaseaux, J.~Mackey. Solving small
+  Rubik's cubes as slowly as possible. In \emph{FUN 2026}, LIPIcs~366,
+  38:1--38:20, 2026. \texttt{doi:10.4230/LIPIcs.FUN.2026.38}.
 \bibitem{rokicki} T.~Rokicki, H.~Kociemba, M.~Davidson, J.~Dethridge. The diameter
   of the Rubik's Cube group is twenty. \emph{SIAM J.\ Discrete Math.}
   27(2):1082--1105, 2013.
