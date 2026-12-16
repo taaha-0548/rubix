@@ -1,0 +1,5 @@
+word length 102061
+group size from sticker BFS: 3674160 (21s)
+order of w: 36; prefixes walked: 3674196; distinct: 3674160 (26s)
+200 random scrambles solved by repeating w; max moves used 3660870 (<= 3674196) (541s)
+VERIFIED: Devil's algorithm of length 102061
