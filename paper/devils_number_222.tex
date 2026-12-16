@@ -25,7 +25,7 @@
 \newcommand{\val}{\operatorname{val}}
 \newcommand{\Cay}{\operatorname{Cay}}
 
-\title{The Devil's Number of the Pocket Cube}
+\title{The Devil's Number of the $2\times2\times2$ Cube is $81{,}648$}
 % TODO(author): replace with your name and affiliation before posting.
 \author{\textcolor{red}{[Author name]}\\ \small\url{https://github.com/taaha-0548/rubix}}
 \date{December 2026 (draft)}
@@ -37,15 +37,19 @@
 A \emph{Devil's algorithm} for a twisty puzzle is a single move sequence that,
 repeated as often as necessary, passes through the solved state from every
 starting position. The \emph{Devil's number} is the length of the shortest one.
-Michael Anttila asked for the Devil's number of the $2\times2\times2$ Pocket
-Cube. In 2013 he gave bounds of $102{,}060$ and $2{,}886{,}840$ (quarter-turn
-metric, one corner fixed) and conjectured that the answer is $102{,}061$.
-We prove this conjecture. We also determine the Devil's number in the half-turn
-metric ($102{,}060$), and in the setting where all six faces turn and any
-orientation of the solved cube counts as solved ($81{,}648$ in both metrics,
-matching the order-45 lower bound noted by Kwiatkowski, Anttila and Norskog).
-The lower bounds come from the maximum element order together with a parity
-argument. The upper bounds are explicit words, found by reducing the problem
+We show that for the $2\times2\times2$ Pocket Cube, under the natural rules for
+a physical cube (all six faces may turn, and the cube counts as solved in any
+orientation), the Devil's number is $81{,}648$, in both the quarter-turn and
+the half-turn metric. Michael Anttila asked for the Devil's number of the $2\times2\times2$ Pocket
+Cube. In 2013 he gave bounds of $102{,}060$ and $2{,}886{,}840$ in the standard
+setting (quarter-turn metric, one corner fixed) and conjectured that the answer
+is $102{,}061$. We prove this conjecture, and show that the half-turn value in
+that setting is $102{,}060$. Fixing a corner forbids turning three faces, which
+is why these values exceed $81{,}648$; the value $81{,}648$ matches the order-45
+lower bound noted by Kwiatkowski, Anttila and Norskog.
+The lower bounds $102{,}060$ and $81{,}648$ were known; we add a parity
+argument that raises the first to $102{,}061$, and we give matching explicit
+words in every case. The words were found by reducing the problem
 to a Hamiltonian cycle with a prescribed ``voltage'' in a quotient of the
 Cayley graph. Each word was checked by a sticker-level implementation that
 shares no code with the search.
@@ -89,6 +93,13 @@ The Devil's number of the $2\times2\times2$ cube is
   metric.
 \end{enumerate}
 \end{theorem}
+
+For cases~2 and~3 the lower bound was already known (Anttila, Kwiatkowski,
+Norskog~\cite{anttila,mersenne}). It is the same counting bound $N/\max\ord$,
+which does not depend on the metric. What is new is that the bound is
+attained, by the words in Section~\ref{sec:upper}. For case~1, as far as we
+know, the parity argument that excludes $102{,}060$ is new, and so is the
+matching word.
 
 The proof has three ingredients.
 \begin{enumerate}
@@ -308,14 +319,17 @@ This freedom matters for the voltage (Section~\ref{sec:upper}).
 
 \begin{theorem}\label{thm:lower}\leavevmode
 \begin{enumerate}
-\item With one corner fixed, every element has order at most $36$. Every element
-  of order $36$ is an odd permutation of the corners. Every other element has
-  order at most $30$.
+\item With one corner fixed, every element has order at most $36$
+  (Anttila~\cite{anttila}, with Eichenlaub's cycle-type argument). Every
+  element of order $36$ is an odd permutation of the corners (new). Every
+  other element has order at most $30$.
 \item Hence the Devil's number is at least $102{,}061$ in the quarter-turn metric
-  and at least $102{,}060$ in the half-turn metric.
+  (new; the bound $102{,}060$ is Anttila's) and at least $102{,}060$ in the
+  half-turn metric (the same counting bound).
 \item With all faces turning, every element has order at most $45$, and all
   elements of order $45$ are even. The free-orientation Devil's number is at
-  least $3{,}674{,}160/45 = 81{,}648$ in either metric (half turns lie in the same
+  least $3{,}674{,}160/45 = 81{,}648$ in either metric (known: Kwiatkowski via
+  Anttila, and Norskog~\cite{anttila,mersenne}) (half turns lie in the same
   group, so they do not raise the maximum order).
 \end{enumerate}
 \end{theorem}

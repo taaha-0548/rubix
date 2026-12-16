@@ -5,7 +5,7 @@ replace [name] with your forum name. speedsolving uses BBCode; the formatting
 below is kept light so it pastes cleanly.
 -->
 
-**Title:** 2x2x2 Devil's number is 102,061 (proving Anttila's conjecture), plus HTM and free-orientation values
+**Title:** 2x2x2 Devil's number is 81,648 (all faces), and 102,061 with a fixed corner, proving Anttila's conjecture
 
 Hi all,
 
@@ -22,10 +22,12 @@ I think this is now settled. Explicit algorithms and independent checkers are he
 **Why the lower bounds hold**
 
 - Repeating an algorithm w with value g returns to the start after ord(g)·|w| moves. So |w|·ord(g) must be at least 3,674,160.
-- The maximum order with a fixed corner is 36, so |w| ≥ 102,060.
+- The maximum order with a fixed corner is 36, so |w| ≥ 102,060. This is Anttila's bound.
 - Every order-36 element has corner cycle type 4+3, which is an odd permutation. In QTM every move is odd, so the length of w has the same parity as g, which is odd. That rules out 102,060 and gives **102,061**.
 - In HTM there is no parity obstruction, so the bound stays at 102,060.
 - With all faces allowed, the maximum order is 45 (e.g. Singmaster's U R' D D), giving 81,648. Paul Kwiatkowski (via Anttila's page) and cuBerBruce (mersenneforum, 2012) already pointed this out.
+
+**What is new here.** The lower bounds 102,060 and 81,648 were known. New are the parity step that raises 102,060 to 102,061, and the explicit algorithms that reach the bound in every case.
 
 **How the algorithms were found**
 
