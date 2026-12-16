@@ -139,6 +139,7 @@ eight corners with total twist zero. It contains the rotation group $\Rot$
 $\mathcal S = \Rot$. Moves are the twelve quarter turns of the six faces, in a
 fixed spatial frame.
 
+\newpage
 \section{Two lemmas}
 
 \begin{lemma}[Prefix criterion]\label{lem:prefix}
@@ -202,9 +203,9 @@ quotient is small, and the lift of one closed walk, repeated, sweeps out all of 
     \node[circle,inner sep=1.2pt,fill=blue!70!black] at ({90-45*\i}:{0.5+0.42*(\i/8)}) {};
   \node[circle,inner sep=1.2pt,draw=gray] (end) at (90:{0.5+1.68}) {};
   \foreach \t/\l in {0/e,1/g,2/g^2,3/g^3}
-    \node[font=\scriptsize,fill=white,inner sep=0.5pt,anchor=north]
-      at ($(90:{0.5+0.42*\t})+(0,-0.07)$) {$\l$};
-  \node[font=\scriptsize,anchor=west] at ($(end)+(0.08,0)$) {$g^4=e$};
+    \node[font=\scriptsize,fill=white,inner sep=0.4pt,anchor=south west]
+      at ($(90:{0.5+0.42*\t})+(0.06,0.05)$) {$\l$};
+  \node[font=\scriptsize,anchor=south] at ($(end)+(0,0.07)$) {$g^4=e$};
   \node[font=\small] at (0,-2.55) {(b) lift to $G$, $m=|C|=4$};
 \end{scope}
 \end{tikzpicture}
@@ -277,7 +278,7 @@ matching constructions below are needed.
     \draw[w] (s2\k) -- node[lab,above] {R} (s3\k);
     \draw[w] (s3\k) -- node[lab,above] {U} (s4\k);
     \draw[w] (s4\k) -- node[lab,above] {R} (s5\k);
-    \draw[w] (s5\k) to[out=-150,in=35] node[lab,pos=0.5,above,sloped] {B} (s1\kk);
+    \draw[w] (s5\k) to[out=-150,in=60] node[lab,pos=0.35,below,sloped] {B} (s1\kk);
     \draw[w,red!75!black] (s1\kk) to[bend left=40] node[lab,below] {R} (s0\kk);
   }
 \end{scope}
@@ -327,9 +328,9 @@ This freedom matters for the voltage (Section~\ref{sec:upper}).
   half-turn metric (the same counting bound).
 \item With all faces turning, every element has order at most $45$, and all
   elements of order $45$ are even. The free-orientation Devil's number is at
-  least $3{,}674{,}160/45 = 81{,}648$ in either metric (known: Kwiatkowski via
-  Anttila, and Norskog~\cite{anttila,mersenne}) (half turns lie in the same
-  group, so they do not raise the maximum order).
+  least $3{,}674{,}160/45 = 81{,}648$ in either metric, since half turns lie in
+  the same group and do not raise the maximum order (known: Kwiatkowski via
+  Anttila, and Norskog~\cite{anttila,mersenne}).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
