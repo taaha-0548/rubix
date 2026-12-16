@@ -13,7 +13,7 @@ A **Devil's algorithm** is one fixed move sequence that solves any scrambled cub
 
 Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
-**Write-up.** A short note is in [`paper/devils_number_222.pdf`](paper/devils_number_222.pdf) (LaTeX source alongside), and a draft forum post is in [`paper/speedsolving_post.md`](paper/speedsolving_post.md).
+**Write-up.** A short note is in [`paper/devils_number_222.pdf`](paper/devils_number_222.pdf) (LaTeX source alongside).
 
 **Credit.** Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The order-45 move U R' D D is due to David Singmaster. Norskog's Hamiltonian paths gave the previous upper bound.
 
@@ -29,4 +29,4 @@ Each value matches a proven lower bound, and every word is checked by an indepen
 | `verify.py` | independent verifier |
 | `cube2free.py`, `freesearch.py` | free-orientation engine and search |
 | `verify_free.py` | independent free-orientation verifier |
-| `paper/` | short note (LaTeX + PDF) and speedsolving.com post draft |
+| `paper/` | short note (LaTeX + PDF) |

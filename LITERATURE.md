@@ -32,7 +32,7 @@ Search date: 2026-12-16. Searches used Firecrawl: web search, the arXiv/paper in
 - [x] Full mersenneforum thread 16597: Norskog's post #13 is the source of the 2,886,840 bound and an independent source of the 81,648 bound.
 - [x] speedsolving.com threads 34303, 34318 and 37339: Hamiltonian paths and cycles only.
 - [x] Web and paper-index search for "102061" and recent "Devil's number" 2x2x2: nothing beyond Anttila.
-- [ ] Before formal submission: ask on speedsolving.com (the draft post is in `paper/speedsolving_post.md`), and optionally ask B. Norskog or T. Rokicki whether anything unpublished exists.
+- [ ] Before formal submission: ask on speedsolving.com, and optionally ask B. Norskog or T. Rokicki whether anything unpublished exists.
 
 ## Who to credit
 - **Michael Anttila**: the Devil's-number framing for the 2x2x2, the bound 102,060, the **102,061 conjecture**, and the toy value 7. His page also records the **order-45 / 81,648 observation** for the free cube.
