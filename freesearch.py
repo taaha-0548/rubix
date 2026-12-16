@@ -19,7 +19,7 @@ If H acts freely on G/Rot, there are 3,674,160 / m double cosets. A Hamiltonian
 cycle in the quotient graph whose lift w lies in H and generates H gives a Devil's
 algorithm of length exactly 3,674,160 / m, matching the lower bound.
 
-Run:  python3 freesearch.py [seed]
+Run:  python3 freesearch.py [seed] [extra]   (extra=0 -> length 81,648, extra=2 -> 81,650)
 """
 import json
 import math
@@ -134,7 +134,7 @@ def free_coverage(word, mpt, mtt, rpt, rtt, n):
             return -1, reps
 
 
-def main(seed=1):
+def main(seed=1, extra=2):
     os.makedirs("results", exist_ok=True)
     t0 = time.time()
     out = {}
@@ -181,9 +181,15 @@ def main(seed=1):
     assert smin == smax == m * 24, "H does not act freely"
     adj = quotient_adj(label, reps, mpt, mtt)
     B = int(label[0])
-    target = (adj == B).any(axis=1)
-    target[B] = False
-    print("vertices adjacent to base:", int(target.sum()))
+    # Close the Hamiltonian path back to B in (1 + extra) moves, so the length is
+    # 81,647 + 1 + extra. extra = 0 targets 81,648; extra = 2 targets 81,650.
+    close = 1 + extra
+    reach = {B}
+    for _ in range(close):
+        reach = {int(y) for x in reach for y in adj[x]}
+    target = np.zeros(nv, dtype=np.bool_)
+    target[list(reach)] = True
+    print(f"closing steps {close}, target endpoints {int(target.sum())}")
 
     # H as a set, with discrete log
     bcp = np.empty(8, dtype=np.int8)
@@ -197,17 +203,23 @@ def main(seed=1):
     print(f"Hamiltonian path {plen}/{nv}, iterations {it}, rotations {rots} ({time.time()-t0:.0f}s)")
     if plen < nv:
         return None
-    for tries in range(1, 20001):
-        r = rotate_until(path, pos, adj, target, seed * 7919 + tries, 50_000_000)
-        if r < 0:
+    import itertools
+    for tries in range(1, 5001):
+        if rotate_until(path, pos, adj, target, seed * 7919 + tries, 50_000_000) < 0:
             print("rotation budget exhausted")
             return None
-        closed = np.append(path, B).astype(np.int32)
-        word, h = lift(closed, label, mpt, mtt)
-        k = dlog.get(int(h))
-        if k is not None and math.gcd(k, m) == 1:
-            cnt, reps_ = free_coverage(word, mpt, mtt, rpt, rtt, cf.N)
-            print(f"try {tries}: value h^{k}, coverage {cnt}/{cf.N_STATES}, period {reps_}")
+        word0, xend = lift(path.astype(np.int32), label, mpt, mtt)   # open path, no closing
+        for tail in itertools.product(range(12), repeat=close):
+            x = int(xend)
+            for mv_ in tail:
+                x = int(cf.rmul(x, mv_, mpt, mtt))
+            k = dlog.get(x)
+            if k is None or math.gcd(k, m) != 1:
+                continue
+            word = np.concatenate([word0, tail]).astype(np.int64)
+            cnt, per = free_coverage(word, mpt, mtt, rpt, rtt, cf.N)
+            print(f"try {tries}: length {len(word)}, value h^{k}, coverage {cnt}/{cf.N_STATES}, "
+                  f"period {per}")
             if cnt == cf.N_STATES:
                 with open("results/w_free.txt", "w") as f:
                     f.write(cf.fmt(word) + "\n")
@@ -217,11 +229,11 @@ def main(seed=1):
                 print(f"FOUND free-orientation Devil's algorithm of length {len(word)} "
                       f"({time.time()-t0:.0f}s)")
                 return word
-        # move the endpoint off the target before the next try
         rotate_until(path, pos, adj, np.zeros(nv, dtype=np.bool_), seed + tries, 1 + tries % 5)
     print("no success within try budget")
     return None
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1,
+         int(sys.argv[2]) if len(sys.argv) > 2 else 2)
