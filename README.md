@@ -8,9 +8,9 @@ A **Devil's algorithm** is one fixed move sequence that solves any scrambled cub
 |---|---|---|
 | Quarter-turn, one corner fixed | **102,061** (previous bounds: 102,060 to 2,886,840) | `results/w.txt` |
 | Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
-| Free orientation (all six faces, any orientation counts as solved) | **81,648 or 81,650** (81,650 achieved; 81,648 conjectured impossible) | `results/w_free.txt` |
+| Free orientation (all six faces, any orientation counts as solved) | **81,648** | `results/w_free.txt` |
 
-The first two match a proven lower bound. For free orientation, 81,650 is achieved against a proven lower bound of 81,648. Every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
+Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
 | File | Purpose |
 |---|---|
@@ -22,4 +22,3 @@ The first two match a proven lower bound. For free orientation, 81,650 is achiev
 | `verify.py` | independent verifier |
 | `cube2free.py`, `freesearch.py` | free-orientation engine and search |
 | `verify_free.py` | independent free-orientation verifier |
-| `obstruction.py` | diagnostic for why 81,648 seems unreachable |

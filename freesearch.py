@@ -19,7 +19,7 @@ If H acts freely on G/Rot, there are 3,674,160 / m double cosets. A Hamiltonian
 cycle in the quotient graph whose lift w lies in H and generates H gives a Devil's
 algorithm of length exactly 3,674,160 / m, matching the lower bound.
 
-Run:  python3 freesearch.py [seed] [extra]   (extra=0 -> length 81,648, extra=2 -> 81,650)
+Run:  python3 freesearch.py [seed] [extra]   (default extra=0 -> length 81,648; extra=2 -> 81,650)
 """
 import json
 import math
@@ -134,7 +134,7 @@ def free_coverage(word, mpt, mtt, rpt, rtt, n):
             return -1, reps
 
 
-def main(seed=1, extra=2):
+def main(seed=1, extra=0):
     os.makedirs("results", exist_ok=True)
     t0 = time.time()
     out = {}
@@ -203,16 +203,39 @@ def main(seed=1, extra=2):
     print(f"Hamiltonian path {plen}/{nv}, iterations {it}, rotations {rots} ({time.time()-t0:.0f}s)")
     if plen < nv:
         return None
+    # Re-choose move labels on the last T path steps. In the free model, D and U (and
+    # L/R, B/F) lead to the same state up to rotation but leave the cube in a
+    # different orientation, so these choices steer the rotation part of value(w).
+    # The first-choice lift alone only ever uses U, R, F; then DBL never moves and
+    # value(w) can generate H only if g fixes DBL, which it does not.
+    T = 10
+    n = len(path)
+
+    def tails(x, verts, i):
+        """All label choices from element x along vertices verts[i:], then `close`
+        free moves ending in base vertex B."""
+        if i < len(verts):
+            for mv_ in range(12):
+                y = int(cf.rmul(x, mv_, mpt, mtt))
+                if label[y] == verts[i]:
+                    for z, t in tails(y, verts, i + 1):
+                        yield z, [mv_] + t
+            return
+        for tail in itertools.product(range(12), repeat=close):
+            z = x
+            for mv_ in tail:
+                z = int(cf.rmul(z, mv_, mpt, mtt))
+            if label[z] == B:
+                yield z, list(tail)
+
     import itertools
     for tries in range(1, 5001):
         if rotate_until(path, pos, adj, target, seed * 7919 + tries, 50_000_000) < 0:
             print("rotation budget exhausted")
             return None
-        word0, xend = lift(path.astype(np.int32), label, mpt, mtt)   # open path, no closing
-        for tail in itertools.product(range(12), repeat=close):
-            x = int(xend)
-            for mv_ in tail:
-                x = int(cf.rmul(x, mv_, mpt, mtt))
+        head = path[: n - T].astype(np.int32)
+        word0, xmid = lift(head, label, mpt, mtt)        # first-choice lift up to step n-T-1
+        for x, tail in tails(int(xmid), path[n - T:], 0):
             k = dlog.get(x)
             if k is None or math.gcd(k, m) != 1:
                 continue
@@ -221,19 +244,21 @@ def main(seed=1, extra=2):
             print(f"try {tries}: length {len(word)}, value h^{k}, coverage {cnt}/{cf.N_STATES}, "
                   f"period {per}")
             if cnt == cf.N_STATES:
-                with open("results/w_free.txt", "w") as f:
+                fname = "results/w_free.txt"
+                with open(fname, "w") as f:
                     f.write(cf.fmt(word) + "\n")
                 out.update({"length": int(len(word)), "h_word": cf.fmt(gword), "voltage_k": k,
-                            "seed": seed, "tries": tries, "seconds": time.time() - t0})
+                            "seed": seed, "tries": tries, "relabelled_tail_steps": T,
+                            "seconds": time.time() - t0})
                 json.dump(out, open("results/search_free.json", "w"), indent=1)
                 print(f"FOUND free-orientation Devil's algorithm of length {len(word)} "
                       f"({time.time()-t0:.0f}s)")
                 return word
+            break
         rotate_until(path, pos, adj, np.zeros(nv, dtype=np.bool_), seed + tries, 1 + tries % 5)
     print("no success within try budget")
     return None
 
-
 if __name__ == "__main__":
     main(int(sys.argv[1]) if len(sys.argv) > 1 else 1,
-         int(sys.argv[2]) if len(sys.argv) > 2 else 2)
+         int(sys.argv[2]) if len(sys.argv) > 2 else 0)

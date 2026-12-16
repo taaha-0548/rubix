@@ -7,7 +7,7 @@ Model: corner DBL held fixed, generators U, R, F. N = |G| = 3,674,160.
 |---|---|---|
 | Quarter-turn (U, U', R, R', F, F') | 102,060 to 2,886,840 (Anttila 2013) | **exactly 102,061** |
 | Half-turn (adds U2, R2, F2) | none found | **exactly 102,060** |
-| Free orientation (all 6 faces, solved in any orientation) | 81,648 lower bound noted by Anttila | **81,648 or 81,650**; 81,650 achieved |
+| Free orientation (all 6 faces, solved in any orientation) | 81,648 lower bound noted by Anttila | **exactly 81,648** |
 
 Both are proved by a matching lower bound (Theorem 1) and an explicit word, independently verified: `results/w.txt` and `results/w_htm.txt`.
 
@@ -65,20 +65,18 @@ python3 verify.py results/w.txt  # independent check
 ## Free-orientation model
 Model: all six faces turn (12 quarter turns), and "solved" means solved in any of the 24 orientations. |G| = 88,179,840; states up to rotation = 3,674,160. Engine: `cube2free.py`; search: `freesearch.py`; independent check: `verify_free.py`.
 
-**Result: the Devil's number is 81,648 or 81,650, and 81,650 is achieved** (`results/w_free.txt`).
+**Result: the free-orientation Devil's number is exactly 81,648** (`results/w_free.txt`).
 
-- **Lower bound 81,648 (proven).** The exhaustive order table over all 88,179,840 elements gives max order **45**, and every order-45 element is an even permutation. So a word of value order 45 has even length >= 3,674,160 / 45 = 81,648, which rules out 81,649. All other orders give >= 102,061.
-- **Upper bound 81,650 (verified).**
-  - Construction: H = ⟨U R' D D⟩ (order 45) acts freely on states-up-to-rotation, so H\G/Rot has exactly 81,648 vertices (double cosets of size 1080).
-  - A Hamiltonian path from the base vertex, closed in 3 moves, gives a closed walk of 81,650 moves that meets every vertex. Its lift is h^k with gcd(k, 45) = 1.
-  - Found in about 25 s.
-  - `verify_free.py` independently confirms: order 45, all 3,674,160 states up to rotation reached, and 30 random scrambles in random orientations solved.
-- **Why not 81,648? Obstruction observed, not yet proven.**
-  - Length 81,648 needs a Hamiltonian *cycle* of H\G/Rot whose lift lies in H and generates H.
-  - In every Hamiltonian cycle sampled (hundreds, three seeds; `obstruction.py`), the lift h = g^k·r has its rotation part r fixed by k mod 15.
-  - r is the identity only when k is 0, 15 or 30, so the lift never generates H.
-  - Non-Hamiltonian walks escape this: the length-4 walk U R' D D has lift (k=1, r=e). So the rule appears specific to Hamiltonian cycles.
-  - Proving it for **all** Hamiltonian cycles would settle the free-orientation Devil's number at exactly **81,650**. A promising route is the projection to the corner permutations (S8), where the quotient has only 112 vertices.
+- **Lower bound 81,648.** An exhaustive order table over all 88,179,840 elements gives max order **45**. Anttila (2013) observed this order-45 bound, citing Singmaster's U R' D D. Every order-45 element is even, so the parity of 81,648 is consistent. All other orders give >= 102,061.
+- **Matching word.**
+  - H = ⟨U R' D D⟩ acts freely on states-up-to-rotation, so H\G/Rot has exactly 81,648 vertices (double cosets of size 1080).
+  - A Hamiltonian cycle of this graph, lifted to a word whose value generates H, is a Devil's algorithm of length 81,648 (Lemma 2 with C replaced by H acting on G/Rot).
+  - Found in about 30 s. `verify_free.py` independently confirms: order 45, all 3,674,160 states up to rotation reached, and 30 random scrambles in random orientations solved.
+- **Key detail: choosing move labels.**
+  - In this model D and U (likewise L/R, B/F) lead to the same state up to rotation, but leave the cube in a different orientation.
+  - Lifting a cycle with U, R, F only never moves corner DBL, so the value can never generate H. g = U R' D D moves DBL, so the only reachable powers are g^0, g^15, g^30.
+  - Re-choosing the labels on the last 10 steps fixes this.
+  - An earlier commit wrongly reported this as a possible obstruction to 81,648. It was an artifact of the lift always taking the first matching label. An intermediate 81,650-move word found that way is superseded.
 
 ## Open next steps
 - **Other puzzles:** Pyraminx, Skewb, Square-1 and other small groups, where the same pipeline should settle the Devil's number.

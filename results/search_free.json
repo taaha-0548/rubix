@@ -102,10 +102,11 @@
    1
   ]
  ],
- "length": 81650,
+ "length": 81648,
  "h_word": "U R' D D",
- "voltage_k": 34,
+ "voltage_k": 14,
  "seed": 1,
- "tries": 10,
- "seconds": 24.098280668258667
+ "tries": 3,
+ "relabelled_tail_steps": 10,
+ "seconds": 27.126973152160645
 }
