@@ -9,6 +9,7 @@ version: 1.0.0
 date-released: 2026-12-17
 repository-code: "https://github.com/taaha-0548/rubix"
 url: "https://github.com/taaha-0548/rubix"
+license: MIT
 abstract: >-
   Turn all six faces of a 2x2x2 Pocket Cube and count it as solved in any of
   its 24 orientations. In this model the Devil's number, the length of the
