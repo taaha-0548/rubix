@@ -572,7 +572,11 @@ $H$ and every conjugate of $\Rot$ intersect in the identity
 and the quotient multigraph has exactly $81{,}648$ vertices, each with $12$
 labelled edges. A Hamiltonian cycle,
 lifted to a word whose value is $g^k$ with $\gcd(k,45)=1$, is a Devil's
-algorithm of length $81{,}648$ by Lemma~\ref{lem:free}. The half-turn metric
+algorithm of length $81{,}648$ by Lemma~\ref{lem:free}. A closed walk in the
+quotient only guarantees that $\val(w)$ lies in $H\Rot$. We therefore test the
+value of each candidate lift and keep it only if it equals $g^k$ with
+$\gcd(k,45)=1$; the certificate recomputes this exponent independently
+(Section~\ref{sec:verify}). The half-turn metric
 uses the same vertices, now with $18$ labelled edges at each vertex (at most
 $9$ distinct neighbours). There a closing move gives value
 $g^{34}$ on the second attempt, also in about 30 seconds.
@@ -729,10 +733,17 @@ that takes $L$ to $F$ and $F$ to $R$ (\texttt{check\_khoo.py}), our verifier
 accepts it: its value has order $36$, and the $3{,}674{,}196$ prefixes of
 $w^{36}$ meet all $3{,}674{,}160$ positions. It differs from our word.
 
+Our verifier reproduces Khoo's value $102{,}061$ for the shared model. Because
+the search and the verifier were written by the same author, a wrong move
+convention could in principle appear in both; the fact that the verifier
+accepts Khoo's independently produced word, which uses a different move set and
+fixed corner, is our check against that.
+
 \section{Discussion and open problems}\label{sec:open}
 
 Once the coset form is in place, the Pocket Cube is easy: the quotient graphs
-are small, and Hamiltonian cycles with a good voltage seem plentiful.
+are small, and Hamiltonian cycles with a good voltage seem plentiful (this
+rests only on the success of our searches).
 As far as we know, Khoo~\cite{khoo} gave the first exact Devil's number for
 the standard Pocket Cube; Scherphuis gave a Devil's algorithm for the Floppy
 Cube~\cite{floppy}.
