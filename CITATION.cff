@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Devil's Number of the 2x2x2 Cube is 81,648"
+type: software
+authors:
+  - family-names: Taaha
+    given-names: Muhammad
+version: 1.0.0
+date-released: 2026-12-17
+repository-code: "https://github.com/taaha-0548/rubix"
+url: "https://github.com/taaha-0548/rubix"
+abstract: >-
+  Turn all six faces of a 2x2x2 Pocket Cube and count it as solved in any of
+  its 24 orientations. In this model the Devil's number, the length of the
+  shortest move sequence that, repeated as often as necessary, passes through
+  the solved state from every starting position, is 81,648, in both the
+  quarter-turn and the half-turn metric, and explicit verified words of that
+  length are given. In the standard model one corner is fixed and only three
+  faces turn; there the quarter-turn value is 102,061, conjectured by Anttila
+  and proved by Khoo (2024), and the half-turn value is 102,060.
+keywords:
+  - "Rubik's cube"
+  - Pocket Cube
+  - "Devil's algorithm"
+  - Cayley graph
+  - Hamiltonian cycle
+  - group theory
+  - combinatorics
