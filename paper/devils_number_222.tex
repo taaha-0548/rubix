@@ -104,8 +104,9 @@ path~\cite{mersenne}. Anttila predicted the value $102{,}061$, by analogy with
 a 24-state toy puzzle (half turns only), whose Devil's number he computed to
 be~$7$. Paul Kwiatkowski pointed out to Anttila that the bound $36$ on the
 element order assumes a fixed corner. If all six faces may turn, the maximum
-order is $45$, attained by Singmaster's $U\,R'\,D\,D$, and the lower bound
-drops to $81{,}648$~\cite{anttila}. Norskog made the same observation
+order is $45$, attained for example by $U\,R'\,D\,D$ (Anttila credits this to
+Singmaster; Randelshofer's page credits Singmaster with the order-45 sequence
+$B^2R'FD'F$)~\cite{anttila}, and the lower bound drops to $81{,}648$. Norskog made the same observation
 independently~\cite{mersenne}.
 
 Ashley Khoo settled the fixed-corner quarter-turn case~\cite{khoo}. In a
@@ -140,7 +141,8 @@ we could not locate that original source.
 \item A parity argument (Theorem~\ref{thm:lower}) rules out
   $102{,}060$ in the fixed-corner quarter-turn model.
 \item A coset reformulation (Lemma~\ref{lem:coset}, which is Khoo's
-  method~\cite{khoo}, and its double-coset extension Lemma~\ref{lem:free})
+  method~\cite{khoo}, itself an instance of Kutnar et al.'s lifting
+  lemma~\cite{kutnar}, and its double-coset extension Lemma~\ref{lem:free})
   turns the search for an optimal word into a search for a Hamiltonian cycle
   in a quotient graph with about $10^5$ vertices, together with a ``voltage''
   condition on its lift. Heuristic search solves this in seconds.
@@ -254,10 +256,15 @@ Devil's algorithm of length $L$ with $\langle \val(w)\rangle = C$ arises this
 way. This is the method Khoo used for the fixed-corner case~\cite{khoo}: cosets
 of a cyclic subgroup, a Hamiltonian path in the quotient, and a voltage coprime
 to the subgroup order. What we add is the extension to double cosets
-(Lemma~\ref{lem:free}) and the treatment of move labels there. It is a
-version of the Factor Group Lemma used for Hamiltonicity of Cayley graphs (see
-e.g.~\cite{kutnar}), with two changes: $C$ need not be normal, and covering walks
-replace cycles. Building a Hamiltonian cycle out of the cosets of a cyclic
+(Lemma~\ref{lem:free}) and the treatment of move labels there. The lifting
+step is Lemma~2.6 of Kutnar et al.~\cite{kutnar}, which already allows an
+arbitrary (not necessarily normal) cyclic subgroup and states its hypothesis as
+a Hamiltonian cycle in the quotient multigraph $H\backslash\Cay(G,S)$ (their
+Definition~2.7); its normal-subgroup special case is the Factor Group Lemma
+(their Corollary~2.8). What differs here is the goal: a Devil's algorithm needs
+only that the prefixes meet every coset, so the quotient walk may revisit
+cosets, Lemma~\ref{lem:coset} is an equivalence for words of every length, and
+the free-orientation case needs double cosets (Lemma~\ref{lem:free}). Building a Hamiltonian cycle out of the cosets of a cyclic
 subgroup is not new in this setting. The lowest level of Norskog's
 $3\times3\times3$ circuit is the cyclic group $\langle UR\rangle$ of order
 $105$, and one step strings $63$ cosets of $\langle U,R\rangle$ together by
@@ -776,8 +783,7 @@ we use, and published the word and code~\cite{khoo}. The problem, the $102{,}061
 toy value $7$ are due to Michael Anttila; the restricted half-turn puzzle was
 suggested to him by Melinda Green. The observation that orientation-free
 play allows order $45$ and the bound $81{,}648$ is due to Paul Kwiatkowski,
-recorded by Anttila, and independently to Bruce Norskog. The order-$45$ sequence
-$U\,R'\,D\,D$ is due to David Singmaster. Norskog's Hamiltonian paths and
+recorded by Anttila, and independently to Bruce Norskog. The existence of elements of order $45$ is credited to David Singmaster. Norskog's Hamiltonian paths and
 cycles gave the previous upper bounds. Mark Eichenlaub supplied the cycle-type
 argument for the order bound~$36$ quoted by Anttila.
 
@@ -800,7 +806,8 @@ Section~\ref{sec:verify}, and the author takes responsibility for the content.
 \bibitem{floppy} J.~Scherphuis. Floppy Cube.
   \url{https://www.jaapsch.net/puzzles/floppy.htm}.
 \bibitem{norskog} B.~Norskog. Hamiltonian circuit for the entire $2\times2\times2$
-  cube group. speedsolving.com forum, thread 34318, December 2011;
+  cube group. speedsolving.com forum, thread 34318, December 2011,
+  \url{https://www.speedsolving.com/threads/hamiltonian-circuit-for-the-entire-2x2x2-cube-group.34318/};
   \url{http://bruce.cubing.net/}.
 \bibitem{norskog333} B.~Norskog. A Hamiltonian circuit for Rubik's Cube.
   \url{https://bruce.cubing.net/ham333/rubikhamiltonexplanation.html}, 2012.
@@ -817,6 +824,7 @@ Section~\ref{sec:verify}, and the author takes responsibility for the content.
 \bibitem{kutnar} K.~Kutnar, D.~Maru\v{s}i\v{c}, D.~W.~Morris, J.~Morris,
   P.~\v{S}parl. Hamiltonian cycles in Cayley graphs whose order has few prime
   factors. \emph{Ars Math.\ Contemp.} 5:27--71, 2012.
+  \texttt{doi:10.26493/1855-3974.177.341}.
 \bibitem{posa} L.~P\'osa. Hamiltonian circuits in random graphs.
   \emph{Discrete Math.} 14:359--364, 1976.
 \end{thebibliography}

@@ -15,7 +15,7 @@ Each value matches a proven lower bound, and every word is checked by an indepen
 
 **Write-up.** A short note is in [`paper/devils_number_222.pdf`](paper/devils_number_222.pdf) (LaTeX source alongside).
 
-**Credit.** Ashley Khoo proved the fixed-corner quarter-turn Devil's number 102,061 first (project from 2022, set as the problem "Devil" in the contest Hello 2022 on codebreaker.xyz, written up in 2024: [blog post](https://errorgorn.github.io/2024/12/01/Devil.html), [code and word](https://github.com/errorgorn/Devil)), using the coset-and-voltage method we also use. Our verifier accepts Khoo's word after a relabelling (`check_khoo.py`). Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The order-45 move U R' D D is due to David Singmaster. Norskog's Hamiltonian paths gave the previous upper bound.
+**Credit.** Ashley Khoo proved the fixed-corner quarter-turn Devil's number 102,061 first (project from 2022, set as the problem "Devil" in the contest Hello 2022 on codebreaker.xyz, written up in 2024: [blog post](https://errorgorn.github.io/2024/12/01/Devil.html), [code and word](https://github.com/errorgorn/Devil)), using the coset-and-voltage method we also use. Our verifier accepts Khoo's word after a relabelling (`check_khoo.py`). Michael Anttila posed the problem and conjectured 102,061. The order-45 bound of 81,648 for the free cube is due to Paul Kwiatkowski (recorded by Anttila) and, independently, Bruce Norskog. The existence of elements of order 45 is credited to David Singmaster (Anttila credits U R' D D to him). Norskog's Hamiltonian paths gave the previous upper bound.
 
 ## Reproduce
 

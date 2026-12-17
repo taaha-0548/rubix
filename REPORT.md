@@ -33,7 +33,7 @@ Let g = value(w), m = ord(g), L = |w|, and let p_0 = e, p_1, ..., p_{mL-1} be th
 ## Lemma 2 (coset form; used to search)
 Let C = ⟨g⟩ and P_0 = {p_0, ..., p_{L-1}}. The prefixes of w^m are g^j·P_0, which is the union of the cosets C·p for p in P_0. So w is a Devil's algorithm iff **P_0 meets every coset C·x**.
 
-Equivalently, w traces a closed walk in the Schreier coset graph Γ_C = C\Cay(G, S) that visits all N/|C| cosets, and whose lift value(w) generates C. This is a covering-walk version of the Factor Group Lemma from Cayley-graph Hamiltonicity, for non-normal C.
+Equivalently, w traces a closed walk in the Schreier coset graph Γ_C = C\Cay(G, S) that visits all N/|C| cosets, and whose lift value(w) generates C. The lifting step is Lemma 2.6 of Kutnar et al. (2012), which already allows any cyclic subgroup, normal or not (the normal case is the Factor Group Lemma, their Corollary 2.8). What differs here is that the walk need only meet every coset, so it may revisit cosets.
 
 ## Construction (Theorem 2)
 1. Take g = U U R' U F' (order 36). Γ_C has 102,060 vertices and degree 6 (9 in HTM).
@@ -72,7 +72,7 @@ Model: all six faces turn (12 quarter turns), and "solved" means solved in any o
 
 **Result: the free-orientation Devil's number is exactly 81,648** (`results/w_free.txt`).
 
-- **Lower bound 81,648.** An exhaustive order table over all 88,179,840 elements gives max order **45**. This bound was already known: Paul Kwiatkowski pointed it out to Anttila, whose page records it with Singmaster's order-45 sequence U R' D D, and Bruce Norskog stated it independently on mersenneforum (Aug 2012). Every order-45 element is even, so the parity of 81,648 is consistent. All other orders give >= 102,061.
+- **Lower bound 81,648.** An exhaustive order table over all 88,179,840 elements gives max order **45**. This bound was already known: Paul Kwiatkowski pointed it out to Anttila, whose page records it with the order-45 sequence U R' D D (Anttila credits this to Singmaster; Randelshofer's page credits Singmaster with the order-45 sequence B² R' F D' F), and Bruce Norskog stated it independently on mersenneforum (Aug 2012). Every order-45 element is even, so the parity of 81,648 is consistent. All other orders give >= 102,061.
 - **Matching word.**
   - H = ⟨U R' D D⟩ acts freely on states-up-to-rotation, so H\G/Rot has exactly 81,648 vertices (double cosets of size 1080).
   - A Hamiltonian cycle of this graph, lifted to a word whose value generates H, is a Devil's algorithm of length 81,648 (Lemma 2 with C replaced by H acting on G/Rot).
