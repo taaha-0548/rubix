@@ -10,6 +10,7 @@ date-released: 2026-12-17
 repository-code: "https://github.com/taaha-0548/rubix"
 url: "https://github.com/taaha-0548/rubix"
 license: MIT
+doi: 10.5281/zenodo.25320570
 abstract: >-
   Turn all six faces of a 2x2x2 Pocket Cube and count it as solved in any of
   its 24 orientations. In this model the Devil's number, the length of the
@@ -27,3 +28,11 @@ keywords:
   - Hamiltonian cycle
   - group theory
   - combinatorics
+references:
+  - type: software
+    title: "rubix: code, verifier and certificate (v1.0.0)"
+    authors:
+      - family-names: Taaha
+        given-names: Muhammad
+    version: v1.0.0
+    doi: 10.5281/zenodo.25320470
