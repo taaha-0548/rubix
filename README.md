@@ -2,14 +2,14 @@
 
 A **Devil's algorithm** is one fixed move sequence that solves any scrambled cube if you keep repeating it and stop when the cube is solved. The **Devil's number** is the length of the shortest one.
 
-**Result.** For the 2x2x2 Pocket Cube:
+**Result.** With free orientation (all six faces turn, and the cube counts as solved in any of its 24 orientations), the Devil's number of the 2x2x2 Pocket Cube is **81,648**, in both the quarter-turn and the half-turn metric. With one corner fixed it is 102,061 in the quarter-turn metric (proved first by Ashley Khoo, 2024; reproved here) and 102,060 in the half-turn metric.
 
 | Metric | Devil's number | Certificate |
 |---|---|---|
-| Quarter-turn, one corner fixed | **102,061**, first proved by Ashley Khoo (2024); independent proof and word here | `results/w.txt` |
-| Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
 | Free orientation, quarter-turn (all six faces, any orientation counts as solved) | **81,648** | `results/w_free.txt` |
 | Free orientation, half-turn (adds U2, R2, F2, D2, L2, B2) | **81,648** | `results/w_free_htm.txt` |
+| Quarter-turn, one corner fixed | **102,061**, first proved by Ashley Khoo (2024); independent proof and word here | `results/w.txt` |
+| Half-turn, one corner fixed | **102,060** | `results/w_htm.txt` |
 
 Each value matches a proven lower bound, and every word is checked by an independent sticker-level verifier. The free-orientation value 81,648 and the half-turn value 102,060 are, as far as we know, new; the fixed-corner quarter-turn value is Khoo's theorem, which we re-prove. See [REPORT.md](REPORT.md) for the proofs and method, and [LITERATURE.md](LITERATURE.md) for prior work and the novelty check.
 
