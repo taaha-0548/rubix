@@ -1,6 +1,5 @@
-% The Devil's Number of the Pocket Cube -- short note (FUN-style draft).
+% The Devil's Number of the 2x2x2 Cube.
 % Build: pdflatex devils_number_222.tex (run twice).
-% For submission to FUN, move the body into the LIPIcs class (lipics-v2021.cls).
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -28,7 +27,7 @@
 
 \title{The Devil's Number of the $2\times2\times2$ Cube}
 \author{Muhammad Taaha\\ \small\url{https://github.com/taaha-0548/rubix}}
-\date{December 2026 (draft)}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -40,17 +39,20 @@ the length of the shortest move sequence that, repeated as often as necessary,
 passes through the solved state from every starting position, is $81{,}648$,
 in both the quarter-turn and the half-turn metric. This matches the order-$45$
 lower bound noted by Kwiatkowski, Anttila and Norskog, and we give explicit
-words of that length. In the standard model (one corner fixed, three faces
-turning) Anttila conjectured the quarter-turn value $102{,}061$, and Khoo (2024)
+words of that length.
+
+In the standard model one corner is fixed and only three faces turn. This
+lowers the maximum element order from $45$ to $36$, so the values are larger.
+There Anttila conjectured the quarter-turn value $102{,}061$, and Khoo (2024)
 proved it. We give an independent proof, with a cycle-type argument for the
-parity step and an independently found and verified word, and we show that
-the half-turn value in that model is $102{,}060$. The fixed-corner values are
-larger because fixing a corner lowers the maximum element order from $45$ to
-$36$. We follow Khoo's method: cosets of a cyclic subgroup, a Hamiltonian
-cycle in the quotient graph, and a ``voltage'' coprime to the subgroup order.
-For free orientation we extend it to double cosets, where the move labels of
-the quotient depend on the chosen representative. Each word was checked by a
-sticker-level implementation that shares no code with the search.
+parity step and an independently found and verified word. We also show that the
+half-turn value in that model is $102{,}060$.
+
+Our construction follows Khoo's method: cosets of a cyclic subgroup, a
+Hamiltonian cycle in the quotient graph, and a ``voltage'' coprime to the
+subgroup order. For free orientation we extend it to double cosets, where the
+move labels of the quotient depend on the chosen representative. Every word
+was checked by a sticker-level verifier that shares no code with the search.
 \end{abstract}
 
 \section{Introduction}
@@ -60,78 +62,85 @@ Rubik's Cube: $20$ in the half-turn metric and $26$ in the quarter-turn
 metric~\cite{rokicki}. The \emph{Devil's number} asks the opposite question:
 how short can a single sequence be that, applied over and over by someone who
 cannot see the cube, is guaranteed to hit the solved state? Such a sequence is a
-\emph{Devil's algorithm}. Any Hamiltonian path of the Cayley graph is one.
-Norskog found Hamiltonian cycles for both the $2\times2\times2$ and the
-$3\times3\times3$ cube~\cite{norskog,norskog333}. More recently, Quan, Kim,
-Subercaseaux and Mackey~\cite{quan} proved that the quarter-turn Cayley graph of
-the $2\times2\times2$ cube is Hamilton-laceable: any two positions of opposite
-parity are joined by a Hamiltonian path. Each such path is a Devil's algorithm
-of length $3{,}674{,}159$, so it does not improve the upper bound below, and
-that paper does not consider the Devil's number. The question here is about the
-\emph{shortest} Devil's algorithm. The idea is older than the sources we found: Anttila notes
-that the Devil's algorithm had already been named about twenty years before his
-2013 page, but we could not locate that original source.
+\emph{Devil's algorithm}. Any Hamiltonian path of the Cayley graph is one; the
+question is how short one can be.
 
-For the Pocket Cube there are $N = 7!\cdot 3^6 = 3{,}674{,}160$ positions with
-one corner held fixed. The same $N$ counts the positions up to whole-cube
-rotation when all six faces turn, since $8!\cdot3^7/24 = N$; we use $N$ in this
-sense throughout. Anttila~\cite{anttila} proved the lower bound
-$102{,}060 = N/36$ on the Devil's number, and recorded Norskog's upper bound
-$2{,}886{,}840$, which comes from a self-overlap in Norskog's Hamiltonian
-path~\cite{mersenne}. Anttila predicted the value
-$102{,}061$, by analogy with a 24-state toy puzzle (half turns only), whose
-Devil's number he computed to be~$7$. Paul Kwiatkowski pointed out to Anttila
-that the bound $36$ on the element order assumes a fixed corner. If all six faces
-may turn, the maximum order is $45$, attained by Singmaster's
-$U\,R'\,D\,D$, and the lower bound drops to $81{,}648$~\cite{anttila}. Norskog
-made the same observation independently~\cite{mersenne}.
-
-Ashley Khoo settled the standard case~\cite{khoo}. In a project from 2022, set
-as the competitive-programming problem ``Devil'' in the contest Hello
-2022~\cite{khoocb} and written up in 2024, Khoo proved that the quarter-turn
-Devil's number with one corner fixed is exactly $102{,}061$, as Anttila had
-conjectured. Khoo's lower bound uses that the Cayley graph is bipartite and
-that every element of order $36$ has the opposite parity to the identity,
-checked by computer. Khoo's upper bound is a word found as a Hamiltonian path
-in the quotient by the cosets of a cyclic subgroup of order $36$, closed with
-a voltage coprime to $36$. Khoo also gives general upper and lower bounds for
-other puzzles, and mentions Scherphuis's Devil's algorithm for the
-$3\times3\times1$ Floppy Cube~\cite{floppy}. We learned of this work after
-completing ours. It does not treat the half-turn metric or free orientation;
-Khoo's repository contains exploratory code that counts orbits under the $24$
-rotations, but no free-orientation word.
+We consider two models of the Pocket Cube. In the \emph{free-orientation}
+model all six faces turn, and a position counts as solved in any of its $24$
+orientations, as for a physical cube. In the \emph{fixed-corner} model one
+corner is held fixed and only the three opposite faces turn; this is the
+setting of Anttila's page~\cite{anttila}. Both have
+$N = 7!\cdot 3^6 = 3{,}674{,}160$ positions: with a fixed corner directly, and
+with free orientation up to whole-cube rotation, since $8!\cdot3^7/24 = N$.
 
 \begin{theorem}[Main result]\label{thm:main}
-The Devil's number of the $2\times2\times2$ cube is
+The Devil's numbers of the $2\times2\times2$ cube are as follows.
 \begin{enumerate}
-\item $102{,}061$ in the quarter-turn metric with one corner fixed
-  (generators $U^{\pm1},R^{\pm1},F^{\pm1}$), as conjectured by Anttila and
-  proved by Khoo~\cite{khoo};
-\item $102{,}060$ in the half-turn metric with one corner fixed
-  (generators $U^{\pm1},U^2,R^{\pm1},R^2,F^{\pm1},F^2$);
-\item $81{,}648$ with all six faces turning, where a position counts as solved
-  in any of its $24$ orientations, in both the quarter-turn and the half-turn
-  metric.
+\item \emph{Free orientation} (all six faces turn; solved in any orientation):
+  $81{,}648$, in both the quarter-turn and the half-turn metric.
+  \hfill\textup{[new]}
+\item \emph{Fixed corner, quarter-turn metric} (generators
+  $U^{\pm1},R^{\pm1},F^{\pm1}$): $102{,}061$.
+  \hfill\textup{[Khoo~\cite{khoo}]}
+\item \emph{Fixed corner, half-turn metric} (generators
+  $U^{\pm1},U^2,R^{\pm1},R^2,F^{\pm1},F^2$): $102{,}060$.
+  \hfill\textup{[new]}
 \end{enumerate}
 \end{theorem}
 
-Case~1 is Khoo's theorem~\cite{khoo}; we give an independent proof. Our
-parity step is a cycle-type argument (an element of order $36$ has corner
-cycle type $4+3$, which is odd) rather than a computer check, and our word was
-found and verified independently of Khoo's. Our verifier also accepts Khoo's
-published word (Section~\ref{sec:verify}). For cases~2 and~3 the lower bound
-was already known (Anttila, Kwiatkowski, Norskog~\cite{anttila,mersenne}). It
-is the same counting bound $N/\max\ord$, where $\max\ord$ is the maximum
-element order of the group; it does not depend on the metric. As far as we
-know, the exact values in cases~2 and~3 are new: the bound is attained, by the
-words in Section~\ref{sec:upper}.
+As far as we know, cases~1 and~3 are new. Their lower bound was already known
+(Anttila, Kwiatkowski, Norskog~\cite{anttila,mersenne}). It is the counting
+bound $N/\max\ord$, where $\max\ord$ is the maximum element order of the group,
+and it does not depend on the metric. What is new is that it is attained, by
+the words in Section~\ref{sec:upper}. Case~2 was conjectured by Anttila and
+proved by Khoo~\cite{khoo}; we give an independent proof. Our parity step is a
+cycle-type argument (an element of order $36$ has corner cycle type $4+3$,
+which is odd) rather than a computer check, and our word was found and
+verified independently of Khoo's. Our verifier also accepts Khoo's published
+word (Section~\ref{sec:verify}).
 
-The proof has three ingredients.
+\paragraph{Previous work.} For the fixed-corner model, Anttila~\cite{anttila}
+proved the lower bound $102{,}060 = N/36$, and recorded Norskog's upper bound
+$2{,}886{,}840$, which comes from a self-overlap in Norskog's Hamiltonian
+path~\cite{mersenne}. Anttila predicted the value $102{,}061$, by analogy with
+a 24-state toy puzzle (half turns only), whose Devil's number he computed to
+be~$7$. Paul Kwiatkowski pointed out to Anttila that the bound $36$ on the
+element order assumes a fixed corner. If all six faces may turn, the maximum
+order is $45$, attained by Singmaster's $U\,R'\,D\,D$, and the lower bound
+drops to $81{,}648$~\cite{anttila}. Norskog made the same observation
+independently~\cite{mersenne}.
+
+Ashley Khoo settled the fixed-corner quarter-turn case~\cite{khoo}. In a
+project from 2022, set as the competitive-programming problem ``Devil'' in the
+contest Hello 2022~\cite{khoocb} and written up in 2024, Khoo proved that this
+Devil's number is exactly $102{,}061$, as Anttila had conjectured. Khoo's lower
+bound uses that the Cayley graph is bipartite and that every element of order
+$36$ has the opposite parity to the identity, checked by computer. Khoo's upper
+bound is a word found as a Hamiltonian path in the quotient by the cosets of a
+cyclic subgroup of order $36$, closed with a voltage coprime to $36$. Khoo also
+gives general upper and lower bounds for other puzzles, and mentions
+Scherphuis's Devil's algorithm for the $3\times3\times1$ Floppy
+Cube~\cite{floppy}. We learned of this work after completing ours. It does not
+treat the half-turn metric or free orientation; Khoo's repository contains
+exploratory code that counts orbits under the $24$ rotations, but no
+free-orientation word.
+
+Norskog found Hamiltonian cycles for both the $2\times2\times2$ and the
+$3\times3\times3$ cube~\cite{norskog,norskog333}. Quan, Kim, Subercaseaux and
+Mackey~\cite{quan} proved that the quarter-turn Cayley graph of the
+$2\times2\times2$ cube is Hamilton-laceable: any two positions of opposite
+parity are joined by a Hamiltonian path. Each such path is a Devil's algorithm
+of length $3{,}674{,}159$, and that paper does not consider the Devil's number.
+The idea is older than the sources we found: Anttila notes that the Devil's
+algorithm had already been named about twenty years before his 2013 page, but
+we could not locate that original source.
+
+\paragraph{Method.} The proof has three ingredients.
 \begin{enumerate}
 \item A prefix criterion (Lemma~\ref{lem:prefix}) gives
   $|w|\cdot\ord(\val(w))\ge N$.
 \item A parity argument (Theorem~\ref{thm:lower}) rules out
-  $102{,}060$ in the quarter-turn metric.
+  $102{,}060$ in the fixed-corner quarter-turn model.
 \item A coset reformulation (Lemma~\ref{lem:coset}, which is Khoo's
   method~\cite{khoo}, and its double-coset extension Lemma~\ref{lem:free})
   turns the search for an optimal word into a search for a Hamiltonian cycle
@@ -167,7 +176,7 @@ eight corners with total twist zero. It contains the rotation group $\Rot$
 $\Sol = \Rot$, so $|G|/|\Sol| = N$. Moves are the twelve quarter turns of the
 six faces, in a fixed spatial frame.
 
-\section{Two lemmas}
+\section{Covering criteria}
 
 \begin{lemma}[Prefix criterion]\label{lem:prefix}
 Let $\Sol=\{e\}$, $g=\val(w)$ and $m=\ord(g)$. Then $w$ is a Devil's
@@ -190,7 +199,43 @@ meets every right coset $Cx$, that is, iff the walk that $w$ traces from $C$ in
 the Schreier coset graph $C\backslash\Cay(G,S)$ visits all $|G|/|C|$ cosets.
 \end{lemma}
 
-Here $C\backslash\Cay(G,S)$ is a labelled Schreier multigraph. Its vertices are
+With free orientation the solved set is $\Rot$ rather than $\{e\}$, and
+cosets become double cosets.
+
+\begin{lemma}[Free orientation]\label{lem:free}
+Let $\Sol=\Rot$, $g=\val(w)$ and $H=\langle g\rangle$. Then $w$ is a Devil's
+algorithm iff $P_0$ meets every double coset $Hx\Rot$. In particular
+$L\cdot \ord(g)\ge |G|/|\Rot| = N$.
+\end{lemma}
+\begin{proof}
+Let $m=\ord(g)$. Since $w^m$ has value $e$, the prefixes of $w^\infty$ are
+periodic with period $mL$, and the prefixes of $w^m$ are the elements $g^jp$
+with $0\le j<m$ and $p\in P_0$, that is, the set $HP_0$. Starting from $x$, the
+position after prefix $q$ is $xq$, and it is solved iff
+\[
+  xq\in\Rot \iff x\in\Rot\,q^{-1}.
+\]
+So $w$ is a Devil's algorithm iff
+$G=\bigcup_{q\in HP_0}\Rot\,q^{-1}$. Inversion is a bijection of $G$ and maps
+$\Rot\,q^{-1}$ to $q\,\Rot^{-1}=q\Rot$, so this is equivalent to
+\[
+  G=\bigcup_{q\in HP_0} q\Rot = \bigcup_{p\in P_0} Hp\Rot ,
+\]
+where the last step uses $q=hp$ with $h\in H$. The double cosets $Hx\Rot$
+partition $G$, and $Hp\Rot$ is the double coset that contains $p$. So the
+union is all of $G$ iff every double coset $Hx\Rot$ equals $Hp\Rot$ for some
+$p\in P_0$, that is, iff $P_0$ meets every double coset. Each double coset has
+at most $|H|\cdot|\Rot|$ elements, so there are at least $|G|/(24\,m)=N/m$ of
+them, and $L\ge|P_0|\ge N/m$.
+\end{proof}
+
+Note the sides: the solved condition puts $\Rot$ on the left of $q^{-1}$, and
+inversion moves it to the right of $q$, while $H$ acts on the left because the
+prefixes of $w^m$ are $g^jp$. With one corner fixed, $\Rot$ is replaced by
+$\{e\}$ and this argument reduces to Lemmas~\ref{lem:prefix}
+and~\ref{lem:coset}.
+
+\paragraph{Quotient graphs and voltages.} The quotient $C\backslash\Cay(G,S)$ of Lemma~\ref{lem:coset} is a labelled Schreier multigraph. Its vertices are
 the right cosets $Cx$, and each vertex $Cx$ has one edge labelled $s$, to
 $Cxs$, for every move $s\in S$. This is well defined because $Cx=Cx'$ implies
 $Cxs=Cx's$. Different labels can lead to the same coset, and an edge can be a
@@ -199,12 +244,12 @@ multiplicity. Since $S$ is closed under inverses, the edges pair up and the
 graph can be read as undirected. A word traces the walk
 $C=Cp_0, Cp_1, \dots, Cp_L$ in this graph.
 
-The lemma defines $C$ from $w$. The search goes the other way: we fix a cyclic
+Lemma~\ref{lem:coset} defines $C$ from $w$. The search goes the other way: we fix a cyclic
 subgroup $C=\langle g\rangle$ first, and then look for a closed walk from $C$ in
 $C\backslash\Cay(G,S)$ that visits every coset. Reading off the move labels
 along such a walk gives a word $w$, its \emph{lift}, whose value lies in $C$;
 we call $\val(w)$ the \emph{voltage} of the walk. If the voltage generates $C$,
-then $\langle\val(w)\rangle = C$ and the lemma shows that $w$ is a Devil's
+then $\langle\val(w)\rangle = C$ and Lemma~\ref{lem:coset} shows that $w$ is a Devil's
 algorithm. So, if $|G|/|C|=L$, a Hamiltonian cycle of the coset graph whose
 voltage generates $C$ gives a Devil's algorithm of length $L$, and every
 Devil's algorithm of length $L$ with $\langle \val(w)\rangle = C$ arises this
@@ -275,6 +320,26 @@ returns to $e$ early and, at this minimum length, misses part of $G$. This is
 the voltage condition.}
 \label{fig:cover}
 \end{figure}
+
+The quotient $H\backslash G/\Rot$ is again a multigraph. Its vertices are
+the double cosets, and from a representative $x$ there is one edge to
+$Hxs\Rot$ for each move $s\in S$. Changing the representative to $hxr$ (with
+$h\in H$, $r\in\Rot$) replaces $Hxs\Rot$ by $Hx(rsr^{-1})\Rot$; since
+conjugation by a rotation permutes the face turns, the multiset of
+neighbours does not depend on $x$, but which label leads where does. So the
+labels belong to a chosen representative, that is, to the frame the cube is
+currently in, and every vertex has degree $|S|$ counted with multiplicity
+($12$ in the quarter-turn metric, $18$ in the half-turn metric). Two different
+labels can lead to the same double coset while leaving the cube in different
+orientations. For example $D = U\,y'$, where $y'$ is a whole-cube rotation, so
+$xD\,\Rot = xU\,\Rot$ for every $x$ (Figure~\ref{fig:frames}). Write $s\sim t$
+when $xs\Rot = xt\Rot$ for every $x$, so that $s$ and $t$ label the same edge
+of the quotient graph; then $D\sim U$, and likewise $L\sim R$ and $B\sim F$.
+So the $|S|$ labels at each vertex come in equal pairs, and each vertex has at
+most $6$ distinct neighbours ($9$ in the half-turn metric). A lift of a walk
+must choose one label of each pair at every step. Different choices give
+different words with different values, and this freedom matters for the
+voltage (Section~\ref{sec:upper}).
 
 \paragraph{A worked example.} Anttila's restricted pocket cube allows only the half
 turns $R$, $U$, $B$ (written as single letters). These three faces leave the
@@ -352,59 +417,6 @@ Lemma~\ref{lem:prefix} requires.}
 \label{fig:toy}
 \end{figure}
 
-\begin{lemma}[Free orientation]\label{lem:free}
-Let $\Sol=\Rot$, $g=\val(w)$ and $H=\langle g\rangle$. Then $w$ is a Devil's
-algorithm iff $P_0$ meets every double coset $HxRot$. In particular
-$L\cdot \ord(g)\ge |G|/|\Rot| = N$.
-\end{lemma}
-\begin{proof}
-Let $m=\ord(g)$. Since $w^m$ has value $e$, the prefixes of $w^\infty$ are
-periodic with period $mL$, and the prefixes of $w^m$ are the elements $g^jp$
-with $0\le j<m$ and $p\in P_0$, that is, the set $HP_0$. Starting from $x$, the
-position after prefix $q$ is $xq$, and it is solved iff
-\[
-  xq\in\Rot \iff x\in\Rot\,q^{-1}.
-\]
-So $w$ is a Devil's algorithm iff
-$G=\bigcup_{q\in HP_0}\Rot\,q^{-1}$. Inversion is a bijection of $G$ and maps
-$\Rot\,q^{-1}$ to $q\,\Rot^{-1}=q\Rot$, so this is equivalent to
-\[
-  G=\bigcup_{q\in HP_0} q\Rot = \bigcup_{p\in P_0} Hp\Rot ,
-\]
-where the last step uses $q=hp$ with $h\in H$. The double cosets $Hx\Rot$
-partition $G$, and $Hp\Rot$ is the double coset that contains $p$. So the
-union is all of $G$ iff every double coset $Hx\Rot$ equals $Hp\Rot$ for some
-$p\in P_0$, that is, iff $P_0$ meets every double coset. Each double coset has
-at most $|H|\cdot|\Rot|$ elements, so there are at least $|G|/(24\,m)=N/m$ of
-them, and $L\ge|P_0|\ge N/m$.
-\end{proof}
-
-Note the sides: the solved condition puts $\Rot$ on the left of $q^{-1}$, and
-inversion moves it to the right of $q$, while $H$ acts on the left because the
-prefixes of $w^m$ are $g^jp$. With one corner fixed, $\Rot$ is replaced by
-$\{e\}$ and this argument reduces to Lemmas~\ref{lem:prefix}
-and~\ref{lem:coset}.
-
-The quotient $H\backslash G/\Rot$ is again a multigraph. Its vertices are
-the double cosets, and from a representative $x$ there is one edge to
-$Hxs\Rot$ for each move $s\in S$. Changing the representative to $hxr$ (with
-$h\in H$, $r\in\Rot$) replaces $Hxs\Rot$ by $Hx(rsr^{-1})\Rot$; since
-conjugation by a rotation permutes the face turns, the multiset of
-neighbours does not depend on $x$, but which label leads where does. So the
-labels belong to a chosen representative, that is, to the frame the cube is
-currently in, and every vertex has degree $|S|$ counted with multiplicity
-($12$ in the quarter-turn metric, $18$ in the half-turn metric). Two different
-labels can lead to the same double coset while leaving the cube in different
-orientations. For example $D = U\,y'$, where $y'$ is a whole-cube rotation, so
-$xD\,\Rot = xU\,\Rot$ for every $x$ (Figure~\ref{fig:frames}). Write $s\sim t$
-when $xs\Rot = xt\Rot$ for every $x$, so that $s$ and $t$ label the same edge
-of the quotient graph; then $D\sim U$, and likewise $L\sim R$ and $B\sim F$.
-So the $|S|$ labels at each vertex come in equal pairs, and each vertex has at
-most $6$ distinct neighbours ($9$ in the half-turn metric). A lift of a walk
-must choose one label of each pair at every step. Different choices give
-different words with different values, and this freedom matters for the
-voltage (Section~\ref{sec:upper}).
-
 \newpage
 \section{Lower bounds}
 
@@ -432,7 +444,9 @@ otherwise.
 (1) With seven movable corners, a factor $4$ in the order needs a $4$-cycle, and
 a factor $9$ needs a twisted $3$-cycle (a twisted $6$-cycle would leave no room
 for the $4$-cycle). So an element of order $36$ has cycle type $4+3$, which is
-an odd permutation. Running through the $15$ partitions of $7$
+an odd permutation. The $4$-cycle is twisted as well, since a single twisted
+cycle is impossible (the total twist is $0$), and the order is
+$\mathrm{lcm}(12,9)=36$. Running through the $15$ partitions of $7$
 (Table~\ref{tab:partitions}(a) in Appendix~\ref{app:partitions}) shows that
 $36$ is the maximum. The next-largest order is $30$, from type $5+2$ with both
 cycles twisted.
@@ -450,7 +464,11 @@ through the $22$ partitions of $8$ (Table~\ref{tab:partitions}(b)), using that a
 impossible (the total twist is $0$), so in particular an $8$-cycle has order
 $8$. Only four types have order above $18$: $5+3$ ($45$), $4+3+1$ ($36$),
 $5+2+1$ ($30$) and $7+1$ ($21$), all listed in Table~\ref{tab:types}; every
-other type has order at most $18$. Apply Lemma~\ref{lem:free}.
+other type has order at most $18$. Apply Lemma~\ref{lem:free}. Unlike
+case~(2), parity does not raise this bound in the quarter-turn metric: every
+quarter turn is still a $4$-cycle of corners, hence odd, but an element of order
+$45$ is even, and $81{,}648$ is even, so a word of length $81{,}648$ with a
+value of order $45$ is consistent with parity.
 
 Table~\ref{tab:types} lists the cycle types of largest order. Counting the
 elements of each type gives exactly the order and parity histogram that we
@@ -545,7 +563,7 @@ succeeded in the quarter-turn metric (logs in \texttt{results/seeds/}).
 
 \paragraph{Free orientation.} Take $g = U\,R'\,D\,D$ of order $45$ and
 $H=\langle g\rangle$. A direct computation shows that $H$ meets no conjugate of
-$\Rot$ nontrivially. So every double coset $HxRot$ has exactly $1080$ elements,
+$\Rot$ nontrivially. So every double coset $Hx\Rot$ has exactly $1080$ elements,
 and the quotient multigraph has exactly $81{,}648$ vertices, each with $12$
 labelled edges. A Hamiltonian cycle,
 lifted to a word whose value is $g^k$ with $\gcd(k,45)=1$, is a Devil's
@@ -684,6 +702,7 @@ root, are:
 \texttt{python3 certificate.py} & writes \texttt{results/certificate.json} (about 2 min) \\
 \texttt{python3 cycle\_types.py} & Tables~\ref{tab:types}, \ref{tab:orders} and Appendix~\ref{app:partitions} \\
 \texttt{python3 toy\_test.py} & toy puzzle: value $7$, and $126$ words of length $7$ \\
+\texttt{python3 cycle\_types\_333.py} & $3\times3\times3$ orders and corner parity (Section~\ref{sec:open}) \\
 \addlinespace
 \texttt{python3 search.py 1 qtm}, \texttt{search.py 1 htm} & regenerate \texttt{w.txt}, \texttt{w\_htm.txt} \\
 \texttt{python3 freesearch.py 1 0 qtm}, \texttt{\dots\ htm} & regenerate \texttt{w\_free.txt}, \texttt{w\_free\_htm.txt} \\
@@ -704,37 +723,26 @@ that takes $L$ to $F$ and $F$ to $R$ (\texttt{check\_khoo.py}), our verifier
 accepts it: its value has order $36$, and the $3{,}674{,}196$ prefixes of
 $w^{36}$ meet all $3{,}674{,}160$ positions. It differs from our word.
 
-\section{Discussion and open problems}
+\section{Discussion and open problems}\label{sec:open}
 
 Once the coset form is in place, the Pocket Cube is easy: the quotient graphs
 are small, and Hamiltonian cycles with a good voltage seem plentiful.
-Khoo~\cite{khoo} gave the first exact Devil's number for the standard Pocket
-Cube; Scherphuis had earlier found one for the Floppy Cube~\cite{floppy}.
+As far as we know, Khoo~\cite{khoo} gave the first exact Devil's number for
+the standard Pocket Cube; Scherphuis gave a Devil's algorithm for the Floppy
+Cube~\cite{floppy}.
 Theorem~\ref{thm:main} adds the free-orientation and half-turn values. Some natural next steps:
 \begin{itemize}
 \item \textbf{Other small puzzles.} The Pyraminx, Skewb and Square-1. The same
   pipeline should apply.
-\item \textbf{The $3\times3\times3$ cube.} Anttila conjectured
-  $|G|/1260+1$ in the quarter-turn metric. Lemma~\ref{lem:prefix} gives
-  $|G|/1260$. Unlike the Pocket Cube, corner parity does not raise this bound: a cycle-type
-  count as in Table~\ref{tab:types} shows that every element of order $1260$
-  is an even permutation of the corners (equivalently of the edges: on the
-  $3\times3\times3$ cube the two parities are equal), and $|G|/1260$ is even.
-  It does, however, rule out the conjectured value. A word of length
-  $L=|G|/1260+1$ with $L\cdot\ord(\val(w))\ge|G|$ needs $\ord(\val(w))>1259$,
-  so order exactly $1260$, so a value that is even on the corners; but in the
-  quarter-turn metric every move is an odd permutation of the corners (and of
-  the edges), so a word of odd length $L$ has a value that is odd on the
-  corners. (The parity of the permutation of all $20$ pieces would not do: it
-  is even for every quarter turn.) Hence, if this count is right, the quarter-turn
-  Devil's number of the $3\times3\times3$ cube is either $|G|/1260$ or at
-  least $|G|/1260+2$. The quotient graph has
-  about $3.4\cdot10^{16}$ vertices, so a matching construction would need
-  structure rather than search. Norskog's Hamiltonian
-  circuit~\cite{norskog333} is already built that way, from the nested subgroups
-  $\langle UR\rangle<\langle U,R\rangle<\langle U,R,D\rangle<\langle
-  U,R,D,L\rangle<G$, joining cosets level by level; it is the natural starting
-  point.
+\item \textbf{The $3\times3\times3$ cube.} Anttila conjectured $|G|/1260+1$ in
+  the quarter-turn metric. A cycle-type count (\texttt{cycle\_types\_333.py})
+  shows that every element of order $1260$, the maximum, is even on the
+  corners, and that $|G|/1260$ is even. A word of length $|G|/1260+1$ needs a
+  value of order $1260$, but its length is odd and every quarter turn is odd on
+  the corners, so its value is odd on the corners. Hence the quarter-turn Devil's
+  number is $|G|/1260$ or at least $|G|/1260+2$. Norskog's nested-coset
+  Hamiltonian circuit~\cite{norskog333} is the natural starting point for a
+  construction.
 \item \textbf{A structural question.} For which groups and generating sets is
   the Devil's number exactly $\lceil |G|/\max\ord\rceil$, up to parity?
   Equivalently: when does some maximum-order cyclic subgroup admit a
@@ -761,7 +769,7 @@ argument for the order bound~$36$ quoted by Anttila.
 Claude Opus~5.5 at the high effort setting. It was used for the literature
 search, for writing the search and verification code, and for drafting this
 note. Every reported word was checked by the independent verifier of
-Section~6, and the author takes responsibility for the content.
+Section~\ref{sec:verify}, and the author takes responsibility for the content.
 
 {\small
 \begin{thebibliography}{9}
