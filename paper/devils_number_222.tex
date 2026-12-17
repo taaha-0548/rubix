@@ -74,30 +74,28 @@ $N = 7!\cdot 3^6 = 3{,}674{,}160$ positions: with a fixed corner directly, and
 with free orientation up to whole-cube rotation, since $8!\cdot3^7/24 = N$.
 
 \begin{theorem}[Main result]\label{thm:main}
-The Devil's numbers of the $2\times2\times2$ cube are as follows.
+The Devil's number of the $2\times2\times2$ cube is
 \begin{enumerate}
-\item \emph{Free orientation} (all six faces turn; solved in any orientation):
-  $81{,}648$, in both the quarter-turn and the half-turn metric.
-  \hfill\textup{[new]}
-\item \emph{Fixed corner, quarter-turn metric} (generators
-  $U^{\pm1},R^{\pm1},F^{\pm1}$): $102{,}061$.
-  \hfill\textup{[Khoo~\cite{khoo}]}
-\item \emph{Fixed corner, half-turn metric} (generators
-  $U^{\pm1},U^2,R^{\pm1},R^2,F^{\pm1},F^2$): $102{,}060$.
-  \hfill\textup{[new]}
+\item $81{,}648$ with free orientation (all six faces turn, solved in any of
+  the $24$ orientations), in both the quarter-turn and half-turn metrics;
+\item $102{,}060$ with one corner fixed, in the half-turn metric.
 \end{enumerate}
 \end{theorem}
 
-As far as we know, cases~1 and~3 are new. Their lower bound was already known
-(Anttila, Kwiatkowski, Norskog~\cite{anttila,mersenne}). It is the counting
-bound $N/\max\ord$, where $\max\ord$ is the maximum element order of the group,
-and it does not depend on the metric. What is new is that it is attained, by
-the words in Section~\ref{sec:upper}. Case~2 was conjectured by Anttila and
-proved by Khoo~\cite{khoo}; we give an independent proof. Our parity step is a
-cycle-type argument (an element of order $36$ has corner cycle type $4+3$,
-which is odd) rather than a computer check, and our word was found and
+With one corner fixed and quarter turns, the value is $102{,}061$, as
+conjectured by Anttila~\cite{anttila} and proved by Khoo~\cite{khoo}. Our
+method reproves it (Sections~\ref{sec:lower} and~\ref{sec:upper}). Our parity
+step is a cycle-type argument (an element of order $36$ has corner cycle type
+$4+3$, which is odd) rather than a computer check, and our word was found and
 verified independently of Khoo's. Our verifier also accepts Khoo's published
 word (Section~\ref{sec:verify}).
+
+As far as we know, both values in Theorem~\ref{thm:main} are new: their lower
+bounds were known (Anttila, Kwiatkowski, Norskog~\cite{anttila,mersenne}), and
+what is new is that they are attained, by the words in
+Section~\ref{sec:upper}. Each lower bound is the counting bound $N/\max\ord$,
+where $\max\ord$ is the maximum element order of the group; it does not depend
+on the metric.
 
 \paragraph{Previous work.} For the fixed-corner model, Anttila~\cite{anttila}
 proved the lower bound $102{,}060 = N/36$, and recorded Norskog's upper bound
@@ -418,7 +416,7 @@ Lemma~\ref{lem:prefix} requires.}
 \end{figure}
 
 \newpage
-\section{Lower bounds}
+\section{Lower bounds}\label{sec:lower}
 
 \begin{theorem}\label{thm:lower}\leavevmode
 \begin{enumerate}
