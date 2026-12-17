@@ -30,7 +30,7 @@ Search date: 2026-12-16. Searches used Firecrawl: web search, the arXiv/paper in
 - **Factor Group Lemma** (Witte and Gallian; e.g. Kutnar et al. 2012, "Hamiltonian cycles in Cayley graphs whose order has few prime factors", Cor. 2.8; Abedi et al. 2025, "Cayley graphs of order 8pq are Hamiltonian"). It lifts a Hamiltonian cycle in Cay(G/N) whose voltage generates a cyclic **normal** subgroup N. Our Lemma 2 is the same idea for a cyclic, **non-normal** C in the Schreier coset graph, with covering walks in place of cycles. The free-orientation case uses a double-coset version, ⟨g⟩\G/Rot.
 - D. Xiao and Z. Zhong, arXiv 2612.19857 (Dec 2026): voltage lifting for Lovász's conjecture on non-solvable groups, formalised in Lean 4.
 - A. Merino and B. Subercaseaux, "A Demigod's Number for the Rubik's Cube", arXiv 2501.00144, FUN 2026. Shows the kind of venue that suits this result.
-- Context on God's number: Rokicki, Kociemba, Davidson and Dethridge (20 HTM, 26 QTM for the 3x3x3).
+- Context on God's number: Rokicki, Kociemba, Davidson and Dethridge (20 HTM for the 3x3x3, SIAM J. Discrete Math. 2013); Rokicki and Davidson (26 QTM, cube20.org/qtm, Aug 2014).
 
 ## Checklist
 - [~] Reddit r/Cubers "Finding the Devil's Number" and "devils algorithm solved?!": read only through a data provider; no new bounds in what it returned. Not re-verified on reddit.com.
@@ -40,6 +40,7 @@ Search date: 2026-12-16. Searches used Firecrawl: web search, the arXiv/paper in
 - [x] Web and paper-index search for "102061" and recent "Devil's number" 2x2x2: the first pass found nothing beyond Anttila and missed Khoo; the second pass found Khoo and nothing else.
 - [x] Quan et al., FUN 2026: full text read; no Devil's-number content. Cited in the note.
 - [x] Norskog's 3x3x3 construction page: read; cited for nested cosets.
+- [x] Bibliography re-verified against the sources (Dec 2026): Quan et al., Kutnar et al., Merino and Subercaseaux (arXiv 2501.00144, FUN 2026), Xiao and Zhong (arXiv 2612.19857), Anttila's page. One error found and fixed: the 26 QTM result is Rokicki and Davidson (2014), not the SIAM paper. A fresh search for free-orientation and half-turn results found nothing new.
 - [ ] Before formal submission: ask on speedsolving.com, and optionally ask B. Norskog or T. Rokicki whether anything unpublished exists.
 
 ## Who to credit
