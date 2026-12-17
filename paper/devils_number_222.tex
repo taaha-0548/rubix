@@ -560,8 +560,15 @@ takes about ten seconds on one core. Three random seeds all
 succeeded in the quarter-turn metric (logs in \texttt{results/seeds/}).
 
 \paragraph{Free orientation.} Take $g = U\,R'\,D\,D$ of order $45$ and
-$H=\langle g\rangle$. A direct computation shows that $H$ meets no conjugate of
-$\Rot$ nontrivially. So every double coset $Hx\Rot$ has exactly $1080$ elements,
+$H=\langle g\rangle$. $H$ meets no conjugate of $\Rot$ nontrivially. Every
+nonidentity element of $\Rot$ has order $2$, $3$ or $4$, and conjugation
+preserves the cycle type of the corner permutation, so every nonidentity
+element of a conjugate of $\Rot$ moves some corner. Since $|H|=45$ is odd, a
+nontrivial element of $H$ lying in such a conjugate would have order $3$, so it
+would be $g^{15}$ or $g^{30}$. But $g$ has cycle type $5+3$, so $g^{15}$ fixes
+every corner and only twists them. This contradicts the previous sentence, so
+$H$ and every conjugate of $\Rot$ intersect in the identity
+(\texttt{check\_freeness.py} checks each step). So every double coset $Hx\Rot$ has exactly $1080$ elements,
 and the quotient multigraph has exactly $81{,}648$ vertices, each with $12$
 labelled edges. A Hamiltonian cycle,
 lifted to a word whose value is $g^k$ with $\gcd(k,45)=1$, is a Devil's
@@ -700,6 +707,7 @@ root, are:
 \texttt{python3 certificate.py} & writes \texttt{results/certificate.json} (about 2 min) \\
 \texttt{python3 cycle\_types.py} & Tables~\ref{tab:types}, \ref{tab:orders} and Appendix~\ref{app:partitions} \\
 \texttt{python3 toy\_test.py} & toy puzzle: value $7$, and $126$ words of length $7$ \\
+\texttt{python3 check\_freeness.py} & facts behind the freeness argument of Section~\ref{sec:upper} \\
 \texttt{python3 cycle\_types\_333.py} & $3\times3\times3$ orders and corner parity (Section~\ref{sec:open}) \\
 \addlinespace
 \texttt{python3 search.py 1 qtm}, \texttt{search.py 1 htm} & regenerate \texttt{w.txt}, \texttt{w\_htm.txt} \\

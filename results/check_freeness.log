@@ -1,0 +1,60 @@
+$ python3 check_freeness.py
+g = U R' D D: order 45, corner cycle type 5+3
+
+k   order  corner cycle type  corner perm trivial
+ 1     45                5+3  False
+ 2     45                5+3  False
+ 3     15            5+1+1+1  False
+ 4     45                5+3  False
+ 5      9        3+1+1+1+1+1  False
+ 6     15            5+1+1+1  False
+ 7     45                5+3  False
+ 8     45                5+3  False
+ 9      5            5+1+1+1  False
+10      9        3+1+1+1+1+1  False
+11     45                5+3  False
+12     15            5+1+1+1  False
+13     45                5+3  False
+14     45                5+3  False
+15      3    1+1+1+1+1+1+1+1  True
+16     45                5+3  False
+17     45                5+3  False
+18      5            5+1+1+1  False
+19     45                5+3  False
+20      9        3+1+1+1+1+1  False
+21     15            5+1+1+1  False
+22     45                5+3  False
+23     45                5+3  False
+24     15            5+1+1+1  False
+25      9        3+1+1+1+1+1  False
+26     45                5+3  False
+27      5            5+1+1+1  False
+28     45                5+3  False
+29     45                5+3  False
+30      3    1+1+1+1+1+1+1+1  True
+31     45                5+3  False
+32     45                5+3  False
+33     15            5+1+1+1  False
+34     45                5+3  False
+35      9        3+1+1+1+1+1  False
+36      5            5+1+1+1  False
+37     45                5+3  False
+38     45                5+3  False
+39     15            5+1+1+1  False
+40      9        3+1+1+1+1+1  False
+41     45                5+3  False
+42     15            5+1+1+1  False
+43     45                5+3  False
+44     45                5+3  False
+
+only powers of order <= 4: g^15 and g^30, order 3, corner permutation trivial
+nonidentity rotations: 23, each moves a corner; orders {2: 9, 3: 8, 4: 6}
+|H x Rot| = 1080 for 200 random x
+
+OK: H meets no conjugate of Rot nontrivially
+
+$ python3 verify_free.py results/w_free.txt
+word length 81648
+order of w: 45; prefixes walked: 3674160; distinct states up to rotation: 3674160 (18s)
+30 random scrambles (random orientation) solved by repeating w; max moves 3445037 (<= 3674160) (153s)
+VERIFIED: free-orientation Devil's algorithm of length 81648

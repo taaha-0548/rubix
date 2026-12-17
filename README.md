@@ -30,6 +30,7 @@ python3 certificate.py                          # writes results/certificate.jso
 python3 cycle_types.py                          # order/parity counts by cycle type, cross-checked
 python3 cycle_types.py --latex                  # regenerates paper/partitions.tex (appendix table)
 python3 toy_test.py                             # toy puzzle: 7, and 126 words of length 7
+python3 check_freeness.py                       # free model: <U R' D D> meets no conjugate of Rot
 python3 cycle_types_333.py                      # 3x3x3: order-1260 elements are even on the corners
 
 # Khoo's 2024 word (optional; needs network)
@@ -52,6 +53,7 @@ With seed 1 the four searches regenerate the committed word files byte for byte 
 | `cube2.py` | group engine (coordinates, move tables, element orders) |
 | `analyze.py` | BFS validation, exhaustive order/parity table, lower bound |
 | `cycle_types.py` | order/parity counts by cycle type (formula), cross-checked against the exhaustive tables |
+| `check_freeness.py` | checks the facts behind the freeness argument (powers of U R' D D, orders of rotations) |
 | `cycle_types_333.py` | 3x3x3 element orders by cycle type with corner parity (checks the group order; supports the 3x3x3 remark) |
 | `toy_test.py` | half-turn-only cube sanity check (answer 7; 126 words of length 7) |
 | `results/seeds/` | QTM search logs for seeds 1 to 3, with the seed 2 and 3 words and their verifier logs |
